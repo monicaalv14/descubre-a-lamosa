@@ -1,10 +1,11 @@
 import {S,$,$$,esc,toast,dbGetAll,dbPut,dbDelete,distanceM,formatDistance,downloadBlob,xmlEsc,emit,recordError} from './state.js';
 import {locate,pickMapPoint,updateFieldLayer,showImportedGeoJSON,clearImported} from './map.js';
+import {openNav} from './ui.js';
 
 let fix=null,editing=null,trackWatch=null,trackPoints=[],trackStart=null,wake=null,trackDistance=0,hydrated=false;
 export function initField(){
   $('#fieldGpsBtn').onclick=async()=>{const p=await locate(true);if(p)setFix(p.coordinates,p.accuracy,'GPS');};
-  $('#fieldMapPickBtn').onclick=async()=>{const c=await pickMapPoint();if(c)setFix(c,null,'Mapa');};
+  $('#fieldMapPickBtn').onclick=async()=>{openNav('explore');const c=await pickMapPoint();if(c){setFix(c,null,'Mapa');openNav('field');}};
   $('#fieldForm').onsubmit=saveRecord;
   $('#trackStartBtn').onclick=startTrack;$('#trackStopBtn').onclick=stopTrack;
   $('#exportWorkBtn').onclick=exportWorkPackage;$('#backupImport').onchange=importBackup;
