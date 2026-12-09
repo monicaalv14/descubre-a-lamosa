@@ -60,6 +60,7 @@ export async function openRoute(id){
 async function fetchGeo(url){try{const r=await fetch(url);if(!r.ok)return null;return await r.json();}catch(e){recordError(e,'route-geo');return null;}}
 function showSelectedRoute(related=[]){
   if(!selectedGeo?.features?.length){toast('No hay geometría local disponible');return;}
+  openNav('explore');
   showRouteGeoJSON(selectedGeo,{name:selected.name,color:selected.map_color||'#e0b51b',id:selected.id,relatedIds:related.map(x=>x.id)});
 }
 function flatten(geo){const out=[];for(const f of geo.features||[]){const c=f.geometry?.coordinates;if(f.geometry?.type==='LineString'&&Array.isArray(c))out.push(...c);}return out;}
