@@ -1,5 +1,6 @@
 import {S,$,$$,esc,toast,distanceM,formatDistance,recordError} from './state.js';
 import {openSheet,closeSheets,openNav} from './ui.js';
+import {isAudioBusy} from './audio.js';
 import {showRouteGeoJSON,clearRouteGeoJSON,showImportedGeoJSON,updateUserMarker} from './map.js';
 
 let selected=null,selectedGeo=null,lastNearest=null,lastOff=false,narratedRouteId=null,narratedVisited=new Set();
@@ -78,7 +79,7 @@ function profileSvg(geo){
   return '<section class="route-profile"><h3>Perfil de elevación</h3><svg class="profile" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Perfil de elevación"><polygon class="area" points="'+area+'"></polygon><polyline points="'+line+'"></polyline></svg><div class="profile-labels"><span>'+Math.round(min)+' m</span><span>'+Math.round(max)+' m</span></div></section>';
 }
 function startFollowing(route,geo){
-  if(!navigator.geolocation){toast('GPS no disponible');return;}stopFollowing();
+  if(!navigator.geolocation){toast('GPS no disponible');return;}stopNarratedGuide(false);stopFollowing();
   const coords=flatten(geo);if(coords.length<2)return;
   const cum=[0];for(let i=1;i<coords.length;i++)cum[i]=cum[i-1]+distanceM(coords[i-1],coords[i]);const total=cum.at(-1);
   const sampleStep=Math.max(1,Math.ceil(coords.length/450));
@@ -113,7 +114,7 @@ function startFollowing(route,geo){
     const next=routePois.find(x=>x.along>cum[idx]+25);
     const nextD=next?Math.max(0,next.along-cum[idx]):Infinity;
     $('#followNearestPoi').textContent=next?next.p.name+' · '+formatDistance(nextD):'Final de ruta';
-    if(localStorage.getItem('aLamosaAutoAudio')==='1'&&joinedRoute&&!off){
+    if(localStorage.getItem('aLamosaAutoAudio')==='1'&&joinedRoute&&!off&&!isAudioBusy()){
       const approaching=routePois.find(x=>!spokenOnRoute.has(x.p.id)&&x.along>=cum[idx]-20&&x.along-cum[idx]<=55&&distanceM(c,x.p.coordinates)<=90);
       if(approaching){spokenOnRoute.add(approaching.p.id);S.audioSpoken.add(approaching.p.id);window.dispatchEvent(new CustomEvent('alm:speak-poi',{detail:approaching.p}));}
     }
@@ -126,28 +127,28 @@ export function stopFollowing(){
 }
 function startNarratedGuide(routeId){
   const route=S.routeNarratives?.[routeId];if(!route)return toast('Esta ruta todavía no tiene narración preparada');
-  stopNarratedGuide(false);narratedRouteId=routeId;narratedVisited=new Set();$('#narratedRoutePanel').hidden=false;$('#narratedRouteName').textContent=route.title||routeId;
-  renderNarratedGuide();window.dispatchEvent(new CustomEvent('alm:route-follow-start',{detail:{routeId}}));toast('Visita guiada iniciada');
+  stopFollowing();stopNarratedGuide(false);openNav('explore');narratedRouteId=routeId;narratedVisited=new Set();$('#narratedRoutePanel').hidden=false;$('#narratedRouteName').textContent=route.title||routeId;
+  renderNarratedGuide();window.dispatchEvent(new CustomEvent('alm:route-guide-start',{detail:{routeId}}));toast('Visita manual · trazado pendiente de verificar');
 }
 function stopNarratedGuide(notify=true){
-  if(!narratedRouteId)return;const id=narratedRouteId;narratedRouteId=null;narratedVisited.clear();$('#narratedRoutePanel').hidden=true;window.dispatchEvent(new CustomEvent('alm:route-follow-stop',{detail:{routeId:id}}));if(notify)toast('Visita guiada finalizada');
+  if(!narratedRouteId)return;const id=narratedRouteId;narratedRouteId=null;narratedVisited.clear();$('#narratedRoutePanel').hidden=true;window.dispatchEvent(new CustomEvent('alm:route-guide-stop',{detail:{routeId:id}}));if(notify)toast('Visita guiada finalizada');
 }
 function narratedItems(){
   const route=S.routeNarratives?.[narratedRouteId];return (route?.stops||[]).map(s=>({stop:s,poi:S.pois.find(p=>p.id===s.poi_id)})).filter(x=>x.poi);
 }
 function renderNarratedGuide(detail={}){
   if(!narratedRouteId)return;const items=narratedItems(),done=detail.visitedIds?new Set(detail.visitedIds):narratedVisited;if(detail.visitedIds)narratedVisited=done;
-  const count=done.size,total=items.length,nextId=detail.nextPoiId||items.find(x=>!done.has(x.poi.id))?.poi.id,next=items.find(x=>x.poi.id===nextId);
-  $('#narratedProgressText').textContent=count+' de '+total+' paradas';$('#narratedProgressBar').style.width=(total?Math.min(100,count/total*100):0)+'%';
-  $('#narratedNextName').textContent=next?.poi.name||(count>=total?'Recorrido completado':'—');$('#narratedNextDistance').textContent=Number.isFinite(detail.nextDistance)?formatDistance(detail.nextDistance):(next?.stop.manual_only?'Manual':'');
+  const count=items.filter(x=>done.has(x.poi.id)).length,total=items.length,nextId=items.find(x=>!done.has(x.poi.id))?.poi.id,next=items.find(x=>x.poi.id===nextId);
+  $('#narratedProgressText').textContent=count+' de '+total+' iniciadas';$('#narratedProgressBar').style.width=(total?Math.min(100,count/total*100):0)+'%';
+  $('#narratedNextName').textContent=next?.poi.name||(count>=total?'Recorrido completado':'—');$('#narratedNextDistance').textContent=Number.isFinite(detail.nextDistance)?formatDistance(detail.nextDistance):(next?'Manual':'');
 }
 function updateNarratedGuide(detail){if(!narratedRouteId||detail.routeId!==narratedRouteId)return;renderNarratedGuide(detail);}
 function replayNarratedNext(){
-  const item=narratedItems().find(x=>!narratedVisited.has(x.poi.id));if(item)window.dispatchEvent(new CustomEvent('alm:speak-poi',{detail:item.poi}));else toast('No quedan paradas pendientes');
+  const item=narratedItems().find(x=>!narratedVisited.has(x.poi.id));if(item){narratedVisited.add(item.poi.id);window.dispatchEvent(new CustomEvent('alm:speak-poi',{detail:item.poi}));renderNarratedGuide();}else toast('No quedan paradas pendientes');
 }
 function openNarratedStops(){
   const items=narratedItems();if(!items.length)return;
-  const html='<div class="sheet-title"><div><span class="eyebrow">VISITA GUIADA</span><h2>'+esc(S.routeNarratives?.[narratedRouteId]?.title||'Paradas')+'</h2></div></div><div class="narrated-stop-list">'+items.map((x,i)=>'<div class="narrated-stop '+(narratedVisited.has(x.poi.id)?'done':'')+'"><span class="narrated-stop-index">'+(i+1)+'</span><div><strong>'+esc(x.poi.name)+'</strong><small>'+(x.stop.manual_only?'Activación manual':'GPS')+'</small></div><button class="soft-btn" data-narrated-play="'+esc(x.poi.id)+'">▶</button></div>').join('')+'</div>';
+  const html='<div class="sheet-title"><div><span class="eyebrow">VISITA GUIADA</span><h2>'+esc(S.routeNarratives?.[narratedRouteId]?.title||'Paradas')+'</h2></div></div><div class="narrated-stop-list">'+items.map((x,i)=>'<div class="narrated-stop '+(narratedVisited.has(x.poi.id)?'done':'')+'"><span class="narrated-stop-index">'+(i+1)+'</span><div><strong>'+esc(x.poi.name)+'</strong><small>'+'Activación manual'+'</small></div><button class="soft-btn" data-narrated-play="'+esc(x.poi.id)+'">▶</button></div>').join('')+'</div>';
   openSheet('#routeSheet',html,'full');document.querySelectorAll('[data-narrated-play]').forEach(b=>b.onclick=()=>{const p=S.pois.find(x=>x.id===b.dataset.narratedPlay);if(p){narratedVisited.add(p.id);window.dispatchEvent(new CustomEvent('alm:speak-poi',{detail:p}));renderNarratedGuide();b.closest('.narrated-stop')?.classList.add('done');}});
 }
 async function importGpx(e){
