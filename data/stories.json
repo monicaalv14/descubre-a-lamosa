@@ -234,12 +234,14 @@
     "title_gl": "As escolas da Lamosa",
     "summary_es": "La Gaceta de Madrid de 16 de diciembre de 1874 incluye una escuela pública de Lamosa y al maestro Vicente Onterelo. En 1893 consta una escuela incompleta de niñas; en 1928 se documentan nuevas unidades escolares. En 1971–1972 se suprimieron administrativamente unidades de Corzós y O Regueiro. Estas referencias no identifican por sí solas todos los edificios escolares.",
     "summary_gl": "A Gaceta de Madrid do 16 de decembro de 1874 inclúe unha escola pública da Lamosa e o mestre Vicente Onterelo. En 1893 consta unha escola incompleta de nenas; en 1928 documéntanse novas unidades escolares. En 1971–1972 suprimíronse administrativamente unidades de Corzós e O Regueiro. Estas referencias non identifican por si soas todos os edificios escolares.",
-    "source": "Historia y memoria de A Lamosa (05/10/2026), E34, E101, E111, E21",
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E34, E101, E111, E24, E19, E21",
     "source_status": "documented",
     "related_ids": [
       "story-josegil"
     ],
-    "poi_ids": []
+    "poi_ids": [],
+    "body_es": "En 1926 se documenta el traslado del maestro Ángel García López desde Lamosa. En 1934 aparecen vacantes para una escuela mixta en Corzós y otra unitaria en A Lamosa. Estos documentos ayudan a reconstruir la evolución de la enseñanza rural, pero no permiten precisar la ubicación de todos los edificios ni la fecha efectiva del último día de clase. Los testimonios de antiguos alumnos pueden aportar fotografías y recuerdos de las aulas.",
+    "body_gl": "En 1926 documéntase o traslado do mestre Ángel García López desde Lamosa. En 1934 aparecen vacantes para unha escola mixta en Corzós e outra unitaria na Lamosa. Estes documentos axudan a reconstruír a evolución do ensino rural, pero non permiten precisar a localización de todos os edificios nin a data efectiva do último día de clase. Os testemuños de antigos alumnos poden achegar fotografías e lembranzas das aulas."
   },
   {
     "id": "story-poblacion",
