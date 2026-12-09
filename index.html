@@ -113,6 +113,12 @@
       <div id="exploreList" class="compact-list"></div>
     </section>
 
+    <section id="panelMemory" class="drawer-view" data-view="memory">
+      <div class="drawer-head"><div><span class="eyebrow">A LAMOSA</span><h1 id="memoryTitle">Memoria</h1><p class="drawer-subtitle" id="memorySubtitle">Historia, oficios y vida cotidiana.</p></div></div>
+      <input id="memorySearch" class="memory-search" type="search" placeholder="Buscar historias…" aria-label="Buscar historias">
+      <div id="memoryFilters" class="chip-scroll"></div>
+      <div id="memoryList" class="accordion-list"></div>
+    </section>
     <section id="panelRoutes" class="drawer-view" data-view="routes">
       <div class="drawer-head"><div><span class="eyebrow">CAMINAR</span><h1 data-i18n="routes">Rutas</h1><p class="drawer-subtitle">Elige una ruta para ver solo lo importante.</p></div></div>
       <div id="routeList" class="accordion-list"></div>
@@ -195,6 +201,7 @@
 <nav class="bottom-nav" aria-label="Navegación principal">
   <button class="active" data-nav="explore" aria-label="Explorar"><span class="nav-icon">⌖</span><span data-i18n="explore">Explorar</span></button>
   <button data-nav="routes" aria-label="Rutas"><span class="nav-icon">↝</span><span data-i18n="routes">Rutas</span></button>
+  <button data-nav="memory" aria-label="Memoria"><span class="nav-icon">▤</span><span>Memoria</span></button>
   <button data-nav="field" class="research-only" aria-label="Campo"><span class="nav-icon">✎</span><span data-i18n="field">Campo</span></button>
   <button data-nav="more" aria-label="Más"><span class="nav-icon">•••</span><span data-i18n="more">Más</span></button>
 </nav>
