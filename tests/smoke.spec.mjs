@@ -241,3 +241,21 @@ test('Memoria y relatos se precargan para consultar sin conexión',async({page,c
   await expect(page.locator('#poiSheet')).toContainText('Os Ferreiros');
   await context.setOffline(false);
 });
+
+test('Memoria conserva una columna legible en pantalla estrecha y modo oscuro',async({page})=>{
+  await page.setViewportSize({width:360,height:800});
+  await page.goto('/?mode=visitor');await expectReady(page);
+  await page.locator('[data-nav="more"]').click();
+  await page.locator('#appearanceSelect').selectOption('dark');
+  await page.locator('[data-nav="memory"]').click();
+  const card=page.locator('#memoryList .memory-card').first();
+  await expect(card).toBeVisible();
+  const layout=await card.evaluate(el=>{
+    const rect=el.getBoundingClientRect(),p=el.querySelector('p').getBoundingClientRect(),title=el.querySelector('strong').getBoundingClientRect(),panel=document.querySelector('#panelMemory');
+    return {width:rect.width,pWidth:p.width,titleBottom:title.bottom,pTop:p.top,overflow:panel.scrollWidth-panel.clientWidth};
+  });
+  expect(layout.width).toBeGreaterThan(260);
+  expect(layout.pWidth).toBeGreaterThan(layout.width*.8);
+  expect(layout.pTop).toBeGreaterThanOrEqual(layout.titleBottom);
+  expect(layout.overflow).toBeLessThanOrEqual(1);
+});
