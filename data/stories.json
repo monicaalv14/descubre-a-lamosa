@@ -301,5 +301,33 @@
       "story-cuartel"
     ],
     "poi_ids": []
+  },
+  {
+    "id": "story-luz",
+    "category": "historia",
+    "year": "1951–1961",
+    "title_es": "La llegada de nuevos servicios",
+    "title_gl": "A chegada de novos servizos",
+    "summary_es": "El alumbrado público transformó la parroquia.",
+    "summary_gl": "O alumeado público transformou a parroquia.",
+    "body_es": "Un estudio de programas festivos relaciona 1951 con el primer alumbrado público. En 1953 consta un proyecto de línea eléctrica a Paraños. En 1958 se documentan mejoras en fuentes y lavaderos; en 1961 estaban en desarrollo el teléfono y la ampliación de aguas.",
+    "body_gl": "Un estudo de programas festivos relaciona 1951 co primeiro alumeado público. En 1953 consta un proxecto de liña eléctrica a Paraños. En 1958 documéntanse melloras en fontes e lavadoiros; en 1961 estaban en desenvolvemento o teléfono e a ampliación de augas.",
+    "poi_ids": [],
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E26, E53, L",
+    "source_status": "documented"
+  },
+  {
+    "id": "story-carretera",
+    "category": "historia",
+    "year": "1834–1980",
+    "title_es": "Del camino viejo a la N-120",
+    "title_gl": "Do camiño vello á N-120",
+    "summary_es": "La transformación de las comunicaciones.",
+    "summary_gl": "A transformación das comunicacións.",
+    "body_es": "Madoz describe un tramo difícil de la carretera proyectada entre Melón y Lamosa. En 1972 se publica la relación de fincas afectadas por el ensanche de la N-120 y consta la concesión del autobús A Cañiza–Lamosa. En 1980 se documenta el servicio postal. Los anuncios no prueban la fecha efectiva de puesta en servicio.",
+    "body_gl": "Madoz describe un tramo difícil da estrada proxectada entre Melón e Lamosa. En 1972 publícase a relación de predios afectados pola ampliación da N-120 e consta a concesión do autobús A Cañiza–Lamosa. En 1980 documéntase o servizo postal. Os anuncios non proban a data efectiva de posta en servizo.",
+    "poi_ids": [],
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E126, E23, E54, E103",
+    "source_status": "documented"
   }
 ]
