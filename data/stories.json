@@ -12,7 +12,19 @@
       "POI-019",
       "POI-020",
       "POI-052"
-    ]
+    ],
+    "category": "oficios",
+    "body_es": "A mediados del siglo XVIII se registran 189 colmenas en la parroquia. Madoz describe en el siglo XIX el trabajo, blanqueo y comercio de la cera. Los artesanos recuperaban también restos de velas y exvotos para volver a fundirlos. La guía de la cerería de Paraños recuerda la cantiga que llama cereiros a los de A Lamosa. El oficio relacionaba apicultura, agua, comercio, talleres domésticos y devoción religiosa.",
+    "body_gl": "A mediados do século XVIII rexístranse 189 colmeas na parroquia. Madoz describe no século XIX o traballo, o branqueo e o comercio da cera. Os artesáns recuperaban tamén restos de candeas e exvotos para fundilos de novo. A guía da ceraría de Paraños lembra a cantiga que lles chama cereiros aos da Lamosa. O oficio relacionaba apicultura, auga, comercio, obradoiros domésticos e devoción relixiosa.",
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E3, E15",
+    "related_ids": [
+      "story-cererias",
+      "story-curadoiros",
+      "story-lagar",
+      "story-arrieria",
+      "story-romeria"
+    ],
+    "source_status": "documented"
   },
   {
     "id": "story-arrieria",
@@ -25,7 +37,16 @@
       "POI-041",
       "POI-063",
       "POI-057"
-    ]
+    ],
+    "category": "oficios",
+    "body_es": "El estudio de Domingo L. González Lopo sobre el Catastro de Ensenada individualiza nueve arrieros de A Lamosa y una utilidad fiscal media de 200 reales, que no equivale a un sueldo. En el siglo XIX Madoz menciona la entrada de vino del Miño y la salida de cera. La antigua verea enlazaba O Condado y O Ribeiro, según el panel municipal del Xabriña. No se conocen los itinerarios ni cargas de cada arriero.",
+    "body_gl": "O estudo de Domingo L. González Lopo sobre o Catastro de Ensenada individualiza nove arrieiros da Lamosa e unha utilidade fiscal media de 200 reais, que non equivale a un soldo. No século XIX Madoz menciona a entrada de viño do Miño e a saída de cera. A antiga verea enlazaba O Condado e O Ribeiro, segundo o panel municipal do Xabriña. Non se coñecen os itinerarios nin as cargas de cada arrieiro.",
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E32, E3, E17",
+    "related_ids": [
+      "story-cera",
+      "story-comunicaciones"
+    ],
+    "source_status": "documented"
   },
   {
     "id": "story-parroquia",
@@ -36,7 +57,17 @@
     "summary_gl": "A documentación sitúa unha capela xa en 1644 e a separación parroquial da Lamosa en 1783–1784.",
     "poi_ids": [
       "POI-001"
-    ]
+    ],
+    "category": "historia",
+    "body_es": "En 1650 se alcanzó una concordia sobre el culto en la ermita. Una visita pastoral de 1664 documenta la cofradía del Santísimo Sacramento. Los pleitos y acuerdos de 1757–1763 y 1779 muestran la larga negociación con la iglesia matriz. El primer bautismo recogido por el cuaderno es del 3 de diciembre de 1780; una transcripción fecha la separación el 25 de agosto de 1783 y la toma de posesión de Juan Antonio Rodríguez Rincón el 20 de noviembre de 1784.",
+    "body_gl": "En 1650 acadouse unha concordia sobre o culto na ermida. Unha visita pastoral de 1664 documenta a confraría do Santísimo Sacramento. Os preitos e acordos de 1757–1763 e 1779 amosan a longa negociación coa igrexa matriz. O primeiro bautismo recollido no caderno é do 3 de decembro de 1780; unha transcrición data a separación o 25 de agosto de 1783 e a toma de posesión de Juan Antonio Rodríguez Rincón o 20 de novembro de 1784.",
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E4, E33, E42, E45",
+    "related_ids": [
+      "story-libramento",
+      "story-reloj",
+      "story-poblacion"
+    ],
+    "source_status": "documented"
   },
   {
     "id": "story-libramento",
@@ -49,7 +80,18 @@
       "POI-002",
       "POI-005",
       "POI-055"
-    ]
+    ],
+    "category": "costumbres",
+    "body_es": "En 1840 se documentan los nombres de las gemelas María do Libramento y Rosario do Libramento. El estudio diocesano recuerda las promesas por un buen parto y el regreso con el recién nacido en agradecimiento. La datación de la capilla sur presenta una discrepancia entre el estudio (1842) y una posible lectura de su placa (1848); conviene comprobar la inscripción. El panel de 1952 relaciona la devoción con la emigración.",
+    "body_gl": "En 1840 documéntanse os nomes das xemelgas María do Libramento e Rosario do Libramento. O estudo diocesano lembra as promesas por un bo parto e o regreso coa criatura en agradecemento. A datación da capela sur presenta unha discrepancia entre o estudo (1842) e unha posible lectura da placa (1848); cómpre comprobar a inscrición. O panel de 1952 relaciona a devoción coa emigración.",
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E4, F5, E50",
+    "related_ids": [
+      "story-romeria",
+      "story-emigracion",
+      "story-parroquia",
+      "story-cera"
+    ],
+    "source_status": "documented"
   },
   {
     "id": "story-josegil",
@@ -61,7 +103,17 @@
     "poi_ids": [
       "POI-058",
       "POI-059"
-    ]
+    ],
+    "category": "personajes",
+    "body_es": "José Gil y Gil nació en Barxa (Rubiós, As Neves) en 1870 y falleció en Vigo en 1937. Según el Concello, vivió parte de su juventud en A Lamosa por el destino de su padre entre 1881 y 1890 y asistió a la escuela de Paredes. Trabajó después como fotógrafo en Mondariz, Ourense y Vigo; comenzó a filmar en 1910 y realizó Miss Ledyia en 1916. El Concello refiere una fotografía de su regreso publicada en Vida Gallega el 25 de marzo de 1921, pendiente de cotejar con el ejemplar original. No se ha identificado una película suya rodada en A Lamosa.",
+    "body_gl": "José Gil y Gil naceu en Barxa (Rubiós, As Neves) en 1870 e faleceu en Vigo en 1937. Segundo o Concello, viviu parte da súa mocidade na Lamosa polo destino do seu pai entre 1881 e 1890 e asistiu á escola de Paredes. Traballou despois como fotógrafo en Mondariz, Ourense e Vigo; comezou a filmar en 1910 e realizou Miss Ledyia en 1916. O Concello refire unha fotografía do seu regreso publicada en Vida Gallega o 25 de marzo de 1921, pendente de cotexar co exemplar orixinal. Non se identificou unha película súa rodada na Lamosa.",
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E22, E117, E118",
+    "related_ids": [
+      "story-cine",
+      "story-escuelas",
+      "story-cuartel"
+    ],
+    "source_status": "documented"
   },
   {
     "id": "story-agua",
@@ -76,7 +128,17 @@
       "POI-032",
       "POI-049",
       "POI-050"
-    ]
+    ],
+    "category": "historia",
+    "body_es": "Las obras de 1958 en fuentes y lavaderos y las noticias de ampliación de aguas en 1961 permiten conocer la mejora de los servicios cotidianos. Los vestigios de Currelos, Custeu, Corzós, Regueiro y Paredes son puntos de partida para recuperar recuerdos de quienes recogían agua o lavaban allí. Las fechas de las obras no acreditan el momento de conexión de cada casa.",
+    "body_gl": "As obras de 1958 en fontes e lavadoiros e as noticias de ampliación de augas en 1961 permiten coñecer a mellora dos servizos cotiáns. Os vestixios de Currelos, Custeu, Corzós, Regueiro e Paredes son puntos de partida para recuperar lembranzas de quen recollía auga ou lavaba alí. As datas das obras non acreditan o momento de conexión de cada casa.",
+    "source": "Historia y memoria de A Lamosa (05/10/2026), L, E53",
+    "related_ids": [
+      "story-luz",
+      "story-curadoiros",
+      "story-lagar"
+    ],
+    "source_status": "documented"
   },
   {
     "id": "story-reloj",
@@ -87,7 +149,17 @@
     "summary_gl": "A torre occidental con reloxo engadiuse en 1957 e converteuse nun dos perfís máis recoñecibles do conxunto parroquial.",
     "poi_ids": [
       "POI-004"
-    ]
+    ],
+    "category": "historia",
+    "body_es": "La cronología del cuaderno sitúa en 1957 la torre y el reloj. La placa de donación del reloj lleva la fecha del 18 de septiembre de 1957. La obra coincide con una década de mejoras en la parroquia, como las fuentes y lavaderos. La relación entre los donantes y los trabajos concretos debe estudiarse a partir de las inscripciones y los documentos.",
+    "body_gl": "A cronoloxía do caderno sitúa en 1957 a torre e o reloxo. A placa de doazón do reloxo leva a data do 18 de setembro de 1957. A obra coincide cunha década de melloras na parroquia, como as fontes e lavadoiros. A relación entre os doantes e os traballos concretos debe estudarse a partir das inscricións e dos documentos.",
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E4, F4–F6, L",
+    "related_ids": [
+      "story-parroquia",
+      "story-luz",
+      "story-emigracion"
+    ],
+    "source_status": "documented"
   },
   {
     "id": "story-emigracion",
@@ -99,7 +171,17 @@
     "poi_ids": [
       "POI-055",
       "POI-060"
-    ]
+    ],
+    "category": "historia",
+    "body_es": "La revista Céltiga, publicada en Buenos Aires, recoge en 1926 representación de A Lamosa en la Sociedad Progresista del Distrito de Covelo. El panel del Libramento de 1952 conserva otro testimonio del vínculo con quienes vivían fuera. Los programas de fiesta llegaban a paisanos en Lisboa y América. Estos datos muestran la continuidad de las relaciones, pero no permiten identificar todas las iniciativas ejecutadas ni medir los recursos de las familias emigradas.",
+    "body_gl": "A revista Céltiga, publicada en Buenos Aires, recolle en 1926 representación da Lamosa na Sociedade Progresista do Distrito de Covelo. O panel do Libramento de 1952 conserva outro testemuño do vínculo con quen vivía fóra. Os programas de festa chegaban a paisanos en Lisboa e América. Estes datos amosan a continuidade das relacións, pero non permiten identificar todas as iniciativas executadas nin medir os recursos das familias emigradas.",
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E25, E4, L",
+    "related_ids": [
+      "story-libramento",
+      "story-romeria",
+      "story-cine"
+    ],
+    "source_status": "documented"
   },
   {
     "id": "story-forxa",
@@ -110,7 +192,14 @@
     "summary_gl": "Un testemuño veciñal sitúa a forxa dos Ferreiros en Corzós e sinala que aínda se conservan portais feitos por eles. Localización exacta e datas pendentes.",
     "poi_ids": [],
     "source_status": "oral",
-    "category": "oficios"
+    "category": "oficios",
+    "body_es": "El testimonio de un vecino recuerda que Os Ferreiros vivían y tenían su fragua en Corzós. Identifica los portales de su casa paterna como obras realizadas por ellos. Estas piezas son una vía para documentar el oficio y su legado material, con autorización de sus propietarios. Faltan nombres de los artesanos, fechas, herramientas y emplazamiento exacto.",
+    "body_gl": "O testemuño dun veciño lembra que Os Ferreiros vivían e tiñan a súa forxa en Corzós. Identifica os portais da súa casa paterna como obras feitas por eles. Estas pezas son unha vía para documentar o oficio e o seu legado material, con autorización dos propietarios. Faltan nomes dos artesáns, datas, ferramentas e localización exacta.",
+    "source": "Testimonio vecinal, octubre de 2026",
+    "related_ids": [
+      "story-oficios",
+      "story-casas"
+    ]
   },
   {
     "id": "story-forno",
@@ -121,7 +210,14 @@
     "summary_gl": "A memoria veciñal lembra unha antiga panadaría no Regueiro, coñecida como O Forno. Pendente de localizar e documentar.",
     "poi_ids": [],
     "source_status": "oral",
-    "category": "oficios"
+    "category": "negocios",
+    "body_es": "El nombre O Forno conserva la memoria de una panadería situada en O Regueiro según un testimonio vecinal. No se ha determinado quién la regentaba, en qué época funcionó ni si el horno o el local sobreviven. La ficha conserva esa referencia para que otras personas puedan aportar recuerdos, documentos o fotografías.",
+    "body_gl": "O nome O Forno conserva a memoria dunha panadaría situada no Regueiro segundo un testemuño veciñal. Non se determinou quen a rexentaba, en que época funcionou nin se o forno ou o local sobreviven. A ficha conserva esa referencia para que outras persoas poidan achegar lembranzas, documentos ou fotografías.",
+    "source": "Testimonio vecinal, octubre de 2026",
+    "related_ids": [
+      "story-oficios",
+      "story-gastronomia"
+    ]
   },
   {
     "id": "story-oficios",
@@ -132,7 +228,17 @@
     "summary_gl": "Os testemuños lembran familias de capadores, un serrador, un carpinteiro ebanista e zapateiros. Investíganse os seus nomes, obradoiros e traxectorias.",
     "poi_ids": [],
     "source_status": "oral",
-    "category": "oficios"
+    "category": "oficios",
+    "body_es": "La memoria local recuerda dos o tres familias de capadores, un serrador, un carpintero ebanista y un par de zapateros. Los relatos permiten abrir nuevas líneas de investigación, pero no reconstruir todavía sus biografías o talleres. Los antiguos oficios pueden estudiarse a través de herramientas conservadas, piezas fabricadas, anuarios y entrevistas.",
+    "body_gl": "A memoria local lembra dúas ou tres familias de capadores, un serrador, un carpinteiro ebanista e un par de zapateiros. Os relatos permiten abrir novas liñas de investigación, pero non reconstruír aínda as súas biografías ou obradoiros. Os antigos oficios poden estudarse a través de ferramentas conservadas, pezas fabricadas, anuarios e entrevistas.",
+    "source": "Testimonio vecinal, octubre de 2026",
+    "related_ids": [
+      "story-capadores",
+      "story-forxa",
+      "story-forno",
+      "story-casas",
+      "story-cera"
+    ]
   },
   {
     "id": "story-cuartel",
@@ -143,7 +249,15 @@
     "summary_gl": "O nome do actual Bar Cuartel lembra o antigo cuartel da Garda Civil. A súa cronoloxía está pendente de completar.",
     "poi_ids": [],
     "source_status": "oral",
-    "category": "oficios"
+    "category": "negocios",
+    "body_es": "El dossier recoge un puesto de la Guardia Civil documentado en 1890 y relaciona la estancia juvenil de José Gil con el destino de su padre. El testimonio local identifica el actual Bar Cuartel con el antiguo cuartel. El Concello menciona el bar entre los participantes de la campaña Cocido de Covelo de diciembre de 2023. No conocemos todavía la cronología completa de la transformación del edificio.",
+    "body_gl": "O caderno recolle un posto da Garda Civil documentado en 1890 e relaciona a estancia de mocidade de José Gil co destino do seu pai. O testemuño local identifica o actual Bar Cuartel co antigo cuartel. O Concello menciona o bar entre os participantes da campaña Cocido de Covelo de decembro de 2023. Aínda non coñecemos a cronoloxía completa da transformación do edificio.",
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E112, E22, E97; testimonio vecinal",
+    "related_ids": [
+      "story-josegil",
+      "story-gastronomia",
+      "story-cine"
+    ]
   },
   {
     "id": "story-casas",
@@ -154,7 +268,14 @@
     "summary_gl": "Os nomes tradicionais das casas forman parte da memoria colectiva: Os do Grande, Os de Pedro, Os de Paco, Os Carteles, Os de Peroxo, Os da Rúa Nova, Os da Cancela, Os do Ferreiro, Os do Rulas, Os do Leandro, Os do Bota abaixo, Os do Julias e Os do Carulo. As súas orixes están pendentes de investigación.",
     "poi_ids": [],
     "source_status": "oral",
-    "category": "casas"
+    "category": "casas",
+    "body_es": "Los nombres de casa pueden distinguir familias y generaciones incluso cuando comparten apellidos. La lista procede de memoria vecinal y no identifica viviendas concretas ni a sus residentes actuales. Se conservará la grafía transmitida y se contrastarán variantes y significados con los vecinos. Cualquier fotografía o identificación de una casa privada requerirá consentimiento.",
+    "body_gl": "Os nomes de casa poden distinguir familias e xeracións mesmo cando comparten apelidos. A lista procede da memoria veciñal e non identifica vivendas concretas nin os seus residentes actuais. Conservarase a grafía transmitida e contrastaranse variantes e significados coa veciñanza. Calquera fotografía ou identificación dunha casa privada requirirá consentimento.",
+    "source": "Testimonio vecinal, octubre de 2026",
+    "related_ids": [
+      "story-forxa",
+      "story-oficios"
+    ]
   },
   {
     "id": "story-cererias",
@@ -169,7 +290,14 @@
       "POI-020"
     ],
     "source": "Historia y memoria de A Lamosa (05/10/2026), E15",
-    "source_status": "documented"
+    "source_status": "documented",
+    "body_es": "La guía de la cerería transcribe el Anuario General de España de 1913: José Benito de Costa, Álvaro de la Fuente, Manuel González Prieto, Domingo Lamosa, Juan Antonio Lamela, Santiago Lamela, Bernardo Mariño, Mateo Mariño, Antonio Mariño y Carrera, Benito Mosquera, Ventura Otero, Juan Prieto Carballeda y Santiago Rodríguez. Paraños tenía una cerería anunciada y Covelo dos. No se conocen todos los trabajadores de estos establecimientos ni su ubicación concreta.",
+    "body_gl": "A guía da ceraría transcribe o Anuario General de España de 1913: José Benito de Costa, Álvaro de la Fuente, Manuel González Prieto, Domingo Lamosa, Juan Antonio Lamela, Santiago Lamela, Bernardo Mariño, Mateo Mariño, Antonio Mariño y Carrera, Benito Mosquera, Ventura Otero, Juan Prieto Carballeda e Santiago Rodríguez. Paraños tiña unha ceraría anunciada e Covelo dúas. Non se coñecen todos os traballadores destes establecementos nin a súa localización concreta.",
+    "related_ids": [
+      "story-cera",
+      "story-lagar",
+      "story-curadoiros"
+    ]
   },
   {
     "id": "story-curadoiros",
@@ -185,7 +313,14 @@
       "POI-020"
     ],
     "source": "Historia y memoria de A Lamosa (05/10/2026), E15, E16",
-    "source_status": "documented"
+    "source_status": "documented",
+    "body_es": "La investigación recuerda los curadoiros das Brasileiras y la eira elevada de Pepe da Mouta. Una de las eiras estudiadas alcanzaba 132 metros cuadrados. La cera amarilla se fundía y se extendía en lascas, que se volteaban por la mañana a los tres o cuatro días y se regaban si el calor las pegaba a la piedra. La guía estima que casi veinte casas tuvieron instalaciones de blanqueo en otro tiempo; esa estimación no equivale a veinte restos conservados. Las instalaciones privadas requieren permiso de acceso.",
+    "body_gl": "A investigación lembra os curadoiros das Brasileiras e a eira elevada de Pepe da Mouta. Unha das eiras estudadas acadaba 132 metros cadrados. A cera amarela fundíase e estendíase en lascas, que se viraban pola mañá aos tres ou catro días e se regaban se a calor as pegaba á pedra. A guía estima que case vinte casas tiveron instalacións de branqueo noutro tempo; esa estimación non equivale a vinte restos conservados. As instalacións privadas requiren permiso de acceso.",
+    "related_ids": [
+      "story-cera",
+      "story-lagar",
+      "story-cererias"
+    ]
   },
   {
     "id": "story-seraos",
@@ -223,8 +358,16 @@
       "POI-002",
       "POI-005"
     ],
-    "source": "Historia y memoria de A Lamosa (05/10/2026), E85",
-    "source_status": "documented"
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E3, E4, E15, E18, E50, E85, L",
+    "source_status": "documented",
+    "body_es": "Además de la práctica de las cintas recogida en 2015, las fuentes recuerdan puestos de candelas y exvotos de cera, pulpo, pan de Ourense, música y comidas familiares. Una danza procesional de ocho hombres, cuatro vestidos de mujer, se documenta hasta 1852. Una referencia a una fotografía publicada en Faro de Vigo el 27 de septiembre de 1924 recoge una excursión de naturales de Baldomar y Covelo a la fiesta. Los programas viajaban a Lisboa y América. Las fechas y prácticas históricas no deben confundirse con el programa vigente.",
+    "body_gl": "Ademais da práctica das fitas recollida en 2015, as fontes lembran postos de candeas e exvotos de cera, polbo, pan de Ourense, música e comidas familiares. Unha danza procesional de oito homes, catro vestidos de muller, documéntase ata 1852. Unha referencia a unha fotografía publicada en Faro de Vigo o 27 de setembro de 1924 recolle unha excursión de naturais de Baldomar e Covelo á festa. Os programas viaxaban a Lisboa e América. As datas e prácticas históricas non deben confundirse co programa vixente.",
+    "related_ids": [
+      "story-libramento",
+      "story-cera",
+      "story-emigracion",
+      "story-cine"
+    ]
   },
   {
     "id": "story-escuelas",
@@ -296,13 +439,16 @@
     "title_gl": "José Gil e Carmiña",
     "summary_es": "Una fotografía del regreso de José Gil a A Lamosa apareció en 1921. El dossier recoge noticias del rodaje de Carmiña en 1925 y su catalogación en 1926. No se han identificado aquí todas las localizaciones del rodaje.",
     "summary_gl": "Unha fotografía do regreso de José Gil á Lamosa apareceu en 1921. O dossier recolle noticias da rodaxe de Carmiña en 1925 e a súa catalogación en 1926. Non se identificaron aquí todas as localizacións da rodaxe.",
-    "source": "Historia y memoria de A Lamosa (05/10/2026), E22, E119, E24",
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E12, E119, E120, E129",
     "source_status": "documented",
     "related_ids": [
       "story-josegil",
-      "story-cuartel"
+      "story-romeria",
+      "story-emigracion"
     ],
-    "poi_ids": []
+    "poi_ids": [],
+    "body_es": "Carmiña, flor de Galicia es una película muda catalogada en 1926, dirigida por Rino Lupo, con guion de Antonio Rey Soto. La Xunta incluye A Lamosa entre sus localizaciones; la reconstrucción periodística de Jorge Lamas identifica la romería entre los escenarios. El argumento trata la desigualdad rural y la emigración. Todavía falta identificar los planos concretos del pueblo y los posibles figurantes. José Gil no figura entre los responsables consultados: son dos historias cinematográficas diferentes.",
+    "body_gl": "Carmiña, flor de Galicia é unha película muda catalogada en 1926, dirixida por Rino Lupo, con guión de Antonio Rey Soto. A Xunta inclúe A Lamosa entre as súas localizacións; a reconstrución xornalística de Jorge Lamas identifica a romaría entre os escenarios. O argumento trata a desigualdade rural e a emigración. Aínda falta identificar os planos concretos da aldea e os posibles figurantes. José Gil non figura entre os responsables consultados: son dúas historias cinematográficas diferentes."
   },
   {
     "id": "story-luz",
@@ -330,6 +476,101 @@
     "body_gl": "Madoz describe un tramo difícil da estrada proxectada entre Melón e Lamosa. En 1972 publícase a relación de predios afectados pola ampliación da N-120 e consta a concesión do autobús A Cañiza–Lamosa. En 1980 documéntase o servizo postal. Os anuncios non proban a data efectiva de posta en servizo.",
     "poi_ids": [],
     "source": "Historia y memoria de A Lamosa (05/10/2026), E126, E23, E54, E103",
+    "source_status": "documented"
+  },
+  {
+    "id": "story-lagar",
+    "category": "oficios",
+    "year": "s. XIX–XX",
+    "title_es": "El lagar de cera",
+    "title_gl": "O lagar de cera",
+    "summary_es": "Una instalación hidráulica singular de la tradición cerera.",
+    "summary_gl": "Unha instalación hidráulica singular da tradición cereira.",
+    "body_es": "La guía describe un edificio de 6,70 por 3,70 metros con una viga de 6,10 metros y un contrapeso de granito de unos 1.300 kg. Una levada llevaba agua desde el Rego de Borbelle. Tras cocer los favos, la prensa y tres pilas ayudaban a separar la cera, el agua y las impurezas. No todos los cereros poseían lagar; el estudio recuerda el arriendo por lagarada. El lagar de A Lamosa se describió como privado y en ruinas: no se recomienda entrar sin autorización.",
+    "body_gl": "A guía describe un edificio de 6,70 por 3,70 metros cunha viga de 6,10 metros e un contrapeso de granito duns 1.300 kg. Unha levada levaba auga desde o Rego de Borbelle. Tras cocer os favos, a prensa e tres pías axudaban a separar a cera, a auga e as impurezas. Non todos os cereiros posuían lagar; o estudo lembra o alugueiro por lagarada. O lagar da Lamosa describiuse como privado e en ruínas: non se recomenda entrar sen autorización.",
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E15",
+    "poi_ids": [
+      "POI-017"
+    ],
+    "related_ids": [
+      "story-cera",
+      "story-curadoiros",
+      "story-cererias"
+    ],
+    "source_status": "documented"
+  },
+  {
+    "id": "story-capadores",
+    "category": "oficios",
+    "year": "Memoria oral",
+    "title_es": "Os capadores",
+    "title_gl": "Os capadores",
+    "summary_es": "Un oficio recordado por las familias del pueblo.",
+    "summary_gl": "Un oficio lembrado polas familias da aldea.",
+    "body_es": "Un testimonio vecinal recuerda varias familias dedicadas a este oficio, relacionado con la castración de animales de cría. La guía de la cerería describe que algunos cereros de Covelo compaginaban sus desplazamientos con este trabajo y podían recibir favos como pago. No consta aquí qué familias concretas de A Lamosa practicaron ambas actividades. Se investigarán sus nombres, recorridos y herramientas.",
+    "body_gl": "Un testemuño veciñal lembra varias familias dedicadas a este oficio, relacionado coa castración de animais de cría. A guía da ceraría describe que algúns cereiros de Covelo compaxinaban os seus desprazamentos con este traballo e podían recibir favos como pagamento. Non consta aquí que familias concretas da Lamosa practicaron ambas actividades. Investigaranse os seus nomes, percorridos e ferramentas.",
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E15; testimonio vecinal de octubre de 2026",
+    "poi_ids": [],
+    "related_ids": [
+      "story-oficios",
+      "story-cera"
+    ],
+    "source_status": "oral"
+  },
+  {
+    "id": "story-gastronomia",
+    "category": "costumbres",
+    "year": "1924–2023",
+    "title_es": "Comidas de fiesta y productos locales",
+    "title_gl": "Comidas de festa e produtos locais",
+    "summary_es": "Romerías, pan, pulpo y memoria gastronómica.",
+    "summary_gl": "Romarías, pan, polbo e memoria gastronómica.",
+    "body_es": "El Concello recuerda puestos de pulpo y pan de Ourense en la romería del Libramento; el Libro da Lamosa evoca comidas familiares bajo los árboles. En diciembre de 2023 el Bar Cuartel figuraba en la primera campaña municipal Cocido de Covelo, que promovía carne local y recuperación del petelo. No se deduce de ello una receta exclusiva de A Lamosa ni el menú servido en cada establecimiento.",
+    "body_gl": "O Concello lembra postos de polbo e pan de Ourense na romaría do Libramento; o Libro da Lamosa evoca comidas familiares baixo as árbores. En decembro de 2023 o Bar Cuartel figuraba na primeira campaña municipal Cocido de Covelo, que promovía carne local e recuperación do petelo. Non se deduce diso unha receita exclusiva da Lamosa nin o menú servido en cada establecemento.",
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E50, E97, L",
+    "poi_ids": [],
+    "related_ids": [
+      "story-romeria",
+      "story-forno",
+      "story-cuartel"
+    ],
+    "source_status": "documented"
+  },
+  {
+    "id": "story-correo",
+    "category": "historia",
+    "year": "1925–1980",
+    "title_es": "La cartería y el correo",
+    "title_gl": "A carteiría e o correo",
+    "summary_es": "Noticias documentales sobre los servicios postales.",
+    "summary_gl": "Noticias documentais sobre os servizos postais.",
+    "body_es": "El cuaderno recoge una vacante de cartería en 1925 y un servicio postal entre La Cañiza y San Bartolomé de Lamosa en 1980. Las referencias muestran dos momentos de la historia del correo; todavía faltan la localización de la cartería, los nombres de sus responsables y el recorrido del cartero.",
+    "body_gl": "O caderno recolle unha vacante de carteiría en 1925 e un servizo postal entre A Cañiza e San Bartolomé da Lamosa en 1980. As referencias amosan dous momentos da historia do correo; aínda faltan a localización da carteiría, os nomes dos responsables e o percorrido do carteiro.",
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E52, E103",
+    "poi_ids": [],
+    "related_ids": [
+      "story-comunicaciones",
+      "story-carretera"
+    ],
+    "source_status": "documented"
+  },
+  {
+    "id": "story-negocios2008",
+    "category": "negocios",
+    "year": "2008",
+    "title_es": "Un retrato de la economía local",
+    "title_gl": "Un retrato da economía local",
+    "summary_es": "Actividades registradas en una relación municipal conservada de 2008.",
+    "summary_gl": "Actividades rexistradas nunha relación municipal conservada de 2008.",
+    "body_es": "La relación incluye montaje de automóviles, venta complementaria de tabaco, libros y papelería, cafés y bares, transporte de mercancías, servicios forestales y arquitectura técnica. Los epígrafes administrativos no prueban que cada negocio dispusiera de un local abierto al público ni que continúe funcionando. Se presenta como una fotografía documental de la diversidad económica, no como una guía comercial actual.",
+    "body_gl": "A relación inclúe montaxe de automóbiles, venda complementaria de tabaco, libros e papelaría, cafés e bares, transporte de mercadorías, servizos forestais e arquitectura técnica. As epígrafes administrativas non proban que cada negocio dispuxese dun local aberto ao público nin que continúe funcionando. Preséntase como unha fotografía documental da diversidade económica, non como unha guía comercial actual.",
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E122",
+    "poi_ids": [],
+    "related_ids": [
+      "story-cuartel",
+      "story-forno",
+      "story-oficios"
+    ],
     "source_status": "documented"
   }
 ]
