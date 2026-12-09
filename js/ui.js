@@ -288,13 +288,23 @@ export function openField(r){
   openSheet('#poiSheet','<div class="sheet-title"><div class="category-orb field">✎</div><div><span class="eyebrow">CAMPO · SIN PUBLICAR</span><h2>'+esc(r.name||r.localName||'Punto')+'</h2></div></div>'+hero+'<p>'+esc(r.notes||'')+'</p><div class="sheet-actions"><button class="primary-btn" id="editFieldBtn">Editar</button></div><div class="detail-grid"><b>Conservación</b><span>'+esc(r.conservation||'')+'</span><b>Acceso</b><span>'+esc(r.access||'')+'</span><b>Coordenadas</b><span>'+(r.coordinates?.[1]?.toFixed?.(6)||'')+', '+(r.coordinates?.[0]?.toFixed?.(6)||'')+'</span></div>','half');
   $('#editFieldBtn').onclick=()=>{closeSheets();openNav('field');emit('field-edit',r);};
 }
+let memoryFilter='all';
+const memoryGroups={ 'story-cera':'oficios','story-arrieria':'oficios','story-forxa':'oficios','story-forno':'negocios','story-oficios':'oficios','story-cuartel':'negocios','story-casas':'casas','story-josegil':'personajes','story-parroquia':'historia','story-reloj':'historia','story-libramento':'costumbres','story-agua':'historia','story-emigracion':'historia' };
 function renderStories(){
-  const host=$('#storiesList');if(!host)return;
-  const gl=S.lang==='gl';
-  host.innerHTML=S.stories.map(s=>'<article class="timeline-item"><small>'+esc(s.year)+'</small><h3>'+esc(gl?s.title_gl:s.title_es)+'</h3><p>'+esc(gl?s.summary_gl:s.summary_es)+'</p><button class="story-map" data-story="'+esc(s.id)+'">'+(gl?'Ler historia':'Leer historia')+'</button></article>').join('');
-  $$('[data-story]').forEach(b=>b.onclick=()=>{const st=S.stories.find(x=>x.id===b.dataset.story);if(!st)return;const ids=new Set(st.poi_ids||[]),pois=S.pois.filter(x=>ids.has(x.id)&&x.coordinates&&visiblePois().some(p=>p.id===x.id));
-    const title=gl?st.title_gl:st.title_es,summary=gl?st.summary_gl:st.summary_es;
-    openSheet('#poiSheet','<div class="sheet-title"><div><span class="eyebrow">'+esc(st.year)+'</span><h2>'+esc(title)+'</h2></div></div><p>'+esc(summary)+'</p>'+(st.source_status==='oral'?'<p class="section-note">'+(gl?'Memoria oral · documentación pendente':'Memoria oral · documentación pendiente')+'</p>':'')+(pois.length?'<button id="storyShowMap" class="primary-btn">'+(gl?'Ver lugares':'Ver lugares')+'</button>':''),'half');
+  const gl=S.lang==='gl',host=$('#storiesList'),memory=$('#memoryList'),searchBox=$('#memorySearch'),filters=$('#memoryFilters');
+  const groups=[['all',gl?'Todo':'Todo'],['oficios','Oficios'],['negocios','Negocios'],['costumbres',gl?'Costumes':'Costumbres'],['casas',gl?'Casas e familias':'Casas y familias'],['personajes',gl?'Personaxes':'Personajes'],['historia','Historia'],['fotos',gl?'Fotografías':'Fotografías']];
+  const stories=S.stories||[];
+  if(host){host.innerHTML='<button class="soft-btn" id="openMemoryArchive">'+(gl?'Explorar a memoria':'Explorar la memoria')+'</button>';$('#openMemoryArchive').onclick=()=>openNav('memory');}
+  if(!memory||!filters||!searchBox)return;
+  $('#memorySubtitle').textContent=gl?'Historia, oficios e vida cotiá.':'Historia, oficios y vida cotidiana.';
+  searchBox.placeholder=gl?'Buscar historias…':'Buscar historias…';
+  filters.innerHTML=groups.map(([id,label])=>'<button class="filter-chip '+(memoryFilter===id?'active':'')+'" data-memory-filter="'+id+'">'+esc(label)+'</button>').join('');
+  $$('[data-memory-filter]').forEach(x=>x.onclick=()=>{memoryFilter=x.dataset.memoryFilter;renderStories();});
+  searchBox.oninput=renderStories;
+  const query=normalize(searchBox.value.trim()),rows=stories.filter(s=>(memoryFilter==='all'||memoryGroups[s.id]===memoryFilter)&&(!query||normalize([s.title_es,s.title_gl,s.summary_es,s.summary_gl,s.year].join(' ')).includes(query)));
+  memory.innerHTML=rows.map(s=>'<article class="route-row memory-card"><small>'+esc(s.year)+'</small><strong>'+esc(gl?s.title_gl:s.title_es)+'</strong><p>'+esc(gl?s.summary_gl:s.summary_es)+'</p><button class="soft-btn" data-story="'+esc(s.id)+'">'+(gl?'Ler historia':'Leer historia')+'</button></article>').join('')||'<p class="section-note">'+(memoryFilter==='fotos'?(gl?'Arquivo fotográfico pendente de incorporación.':'Archivo fotográfico pendiente de incorporación.'):(gl?'Non hai historias para esta busca.':'No hay historias para esta búsqueda.'))+'</p>';
+  $$('[data-story]').forEach(b=>b.onclick=()=>{const st=stories.find(x=>x.id===b.dataset.story);if(!st)return;const ids=new Set(st.poi_ids||[]),pois=visiblePois().filter(x=>ids.has(x.id)&&x.coordinates);
+    openSheet('#poiSheet','<div class="sheet-title"><div><span class="eyebrow">'+esc(st.year)+'</span><h2>'+esc(gl?st.title_gl:st.title_es)+'</h2></div></div><p>'+esc(gl?st.summary_gl:st.summary_es)+'</p>'+(st.source_status==='oral'?'<p class="section-note">'+(gl?'Memoria oral · documentación pendente':'Memoria oral · documentación pendiente')+'</p>':'')+(pois.length?'<button id="storyShowMap" class="primary-btn">Ver lugares</button>':''),'half');
     const mapBtn=$('#storyShowMap');if(mapBtn)mapBtn.onclick=()=>{openNav('explore');selectedCategories.clear();const xs=pois.map(p=>p.coordinates[0]),ys=pois.map(p=>p.coordinates[1]);S.map?.fitBounds([[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]],{padding:70,maxZoom:16});};
   });
 }
