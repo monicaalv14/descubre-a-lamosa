@@ -119,14 +119,17 @@ function bindSheets(){
   $$('[data-close-sheet]').forEach(b=>b.onclick=closeSheets);$('#sheetBackdrop').onclick=closeSheets;
   $$('[data-sheet-drag]').forEach(h=>{let y=0;h.onpointerdown=e=>{y=e.clientY;h.setPointerCapture(e.pointerId)};h.onpointerup=e=>{const sh=h.closest('.entity-sheet'),dy=e.clientY-y;if(dy>120)closeSheets();else{sh.classList.remove('half','full');sh.classList.add(dy<-70?'full':'half');}};});
 }
+let sheetCloseTimer=null;
 export function openSheet(id,html,mode='half'){
+  clearTimeout(sheetCloseTimer);
   const el=$(id);if(!el)return;const body=el.querySelector('[id$="Body"]');if(body)body.innerHTML=html;
   $$('.entity-sheet').forEach(x=>{x.classList.remove('open');x.hidden=true;});
   el.hidden=false;el.classList.remove('half','full');el.classList.add(mode);$('#sheetBackdrop').hidden=false;requestAnimationFrame(()=>el.classList.add('open'));
 }
 export function closeSheets(){
   $$('.entity-sheet').forEach(x=>x.classList.remove('open'));$('#sheetBackdrop').hidden=true;
-  setTimeout(()=>$$('.entity-sheet').forEach(x=>x.hidden=true),210);
+  clearTimeout(sheetCloseTimer);
+  sheetCloseTimer=setTimeout(()=>$('.entity-sheet').forEach(x=>{if(!x.classList.contains('open'))x.hidden=true;}),210);
 }
 function bindExplore(){
   $('#searchInput').oninput=e=>{search=normalize(e.target.value.trim());showAll=false;renderExplore();};
