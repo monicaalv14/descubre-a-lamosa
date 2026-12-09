@@ -16,12 +16,12 @@ async function expectReady(page){
 
 test('app carga, navega y dibuja la PR-G 119 local',async({page})=>{
   debug(page);
-  await page.goto('/?v=127b1&mode=research');
+  await page.goto('/?view=explore&v=127b1&mode=research');
   await expectReady(page);
   await expect(page.locator('.maplibregl-canvas')).toBeVisible();
-  await expect(page.locator('[data-nav="explore"]')).toBeVisible();
+  await expect(page.locator('.bottom-nav [data-nav="explore"]')).toBeVisible();
 
-  await page.locator('[data-nav="routes"]').click();
+  await page.locator('.bottom-nav [data-nav="routes"]').click();
   await expect(page.locator('#routeList')).toBeVisible();
   const route=page.locator('[data-route-id="TR-OF-001"]');
   await expect(route).toBeVisible();
@@ -39,7 +39,7 @@ test('app carga, navega y dibuja la PR-G 119 local',async({page})=>{
 
 test('visitante oculta herramientas de investigación',async({page})=>{
   debug(page);
-  await page.goto('/?v=127b1');
+  await page.goto('/?view=explore&v=127b1');
   await expectReady(page);
   await expect(page.locator('[data-nav="field"]')).toBeHidden();
   await page.locator('[data-nav="more"]').click();
@@ -49,7 +49,7 @@ test('visitante oculta herramientas de investigación',async({page})=>{
 
 test('ficha de lugar ofrece acciones principales y enlace profundo',async({page})=>{
   debug(page);
-  await page.goto('/?v=127b1#poi=POI-001');
+  await page.goto('/?view=explore&v=127b1#poi=POI-001');
   await expectReady(page);
   await expect(page.locator('#poiSheet')).toHaveClass(/open/);
   await expect(page.locator('#poiDirections')).toBeVisible();
@@ -60,12 +60,12 @@ test('ficha de lugar ofrece acciones principales y enlace profundo',async({page}
 
 test('apariencia y filtros funcionan sin romper el mapa',async({page})=>{
   debug(page);
-  await page.goto('/?v=127b1');
+  await page.goto('/?view=explore&v=127b1');
   await expectReady(page);
   await page.locator('[data-nav="more"]').click();
   await page.locator('#appearanceSelect').selectOption('dark');
   await expect(page.locator('body')).toHaveAttribute('data-theme','dark');
-  await page.locator('[data-nav="explore"]').click();
+  await page.locator('.bottom-nav [data-nav="explore"]').click();
   await page.locator('#photosBtn').click();
   await expect(page.locator('#photosBtn')).toHaveClass(/active/);
   await expect(page.locator('.maplibregl-canvas')).toBeVisible();
@@ -74,7 +74,7 @@ test('apariencia y filtros funcionan sin romper el mapa',async({page})=>{
 
 test('audioguía muestra controles simples y no rompe sin voces instaladas',async({page})=>{
   debug(page);
-  await page.goto('/?v=127b1');
+  await page.goto('/?view=explore&v=127b1');
   await expectReady(page);
   await page.locator('[data-nav="more"]').click();
   const audio=page.locator('details').filter({has:page.locator('summary',{hasText:'Audioguía'})}).first();
@@ -88,7 +88,7 @@ test('audioguía muestra controles simples y no rompe sin voces instaladas',asyn
 
 test('explorar evita listar todo el inventario por defecto',async({page})=>{
   debug(page);
-  await page.goto('/?v=127b1');
+  await page.goto('/?view=explore&v=127b1');
   await expectReady(page);
   const count=await page.locator('#exploreList .list-row').count();
   expect(count).toBeLessThanOrEqual(12);
@@ -97,7 +97,7 @@ test('explorar evita listar todo el inventario por defecto',async({page})=>{
 
 test('capas avanzadas están plegadas',async({page})=>{
   debug(page);
-  await page.goto('/?v=127b1');
+  await page.goto('/?view=explore&v=127b1');
   await expectReady(page);
   await page.locator('#layersBtn').click();
   await expect(page.locator('.advanced-layers')).toBeVisible();
@@ -120,7 +120,7 @@ test('la red de caminos no bloquea el arranque inicial',async({page})=>{
     await route.fulfill({response});
   });
   const start=Date.now();
-  await page.goto('/?v=127b1',{waitUntil:'domcontentloaded'});
+  await page.goto('/?view=explore&v=127b1',{waitUntil:'domcontentloaded'});
   await expectReady(page);
   const elapsed=Date.now()-start;
   expect(elapsed).toBeLessThan(4000);
@@ -129,7 +129,7 @@ test('la red de caminos no bloquea el arranque inicial',async({page})=>{
 
 test('una recarga offline arranca desde caché',async({page,context})=>{
   debug(page);
-  await page.goto('/?v=127b1');
+  await page.goto('/?view=explore&v=127b1');
   await expectReady(page);
   await page.evaluate(async()=>{
     if('serviceWorker'in navigator){
@@ -150,7 +150,7 @@ test('una recarga offline arranca desde caché',async({page,context})=>{
 
 test('JSZip no se carga durante el arranque normal',async({page})=>{
   debug(page);
-  await page.goto('/?v=127b1');
+  await page.goto('/?view=explore&v=127b1');
   await expectReady(page);
   await expect(page.locator('script[src*="jszip"]')).toHaveCount(0);
 });
@@ -166,7 +166,7 @@ test('Vía Mariana tiene tramo local cartografiable',async({request})=>{
 
 test('panel inferior tiene agarre táctil amplio y sigue el arrastre',async({page})=>{
   debug(page);
-  await page.goto('/?v=127b1');
+  await page.goto('/?view=explore&v=127b1');
   await expectReady(page);
   const handle=page.locator('[data-drawer-drag]');
   await expect(handle).toBeVisible();
@@ -194,7 +194,7 @@ test('panel inferior tiene agarre táctil amplio y sigue el arrastre',async({pag
 
 test('arrastre táctil real mueve el panel de forma continua',async({page,context})=>{
   debug(page);
-  await page.goto('/?v=127b1');
+  await page.goto('/?view=explore&v=127b1');
   await expectReady(page);
   const handle=page.locator('[data-drawer-drag]'),drawer=page.locator('#drawer');
   const box=await handle.boundingBox();
@@ -216,7 +216,7 @@ test('arrastre táctil real mueve el panel de forma continua',async({page,contex
 test('Memoria abre artículos, filtra y muestra el texto completo',async({page})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('/?mode=visitor');await expectReady(page);
-  await page.locator('[data-nav="memory"]').click();
+  await page.locator('.bottom-nav [data-nav="memory"]').click();
   await expect(page.locator('#panelMemory')).toBeVisible();
   await page.locator('#memorySearch').fill('Vicente Onterelo');
   await expect(page.locator('[data-story="story-escuelas"]')).toBeVisible();
@@ -235,7 +235,7 @@ test('Memoria y relatos se precargan para consultar sin conexión',async({page,c
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
   await context.setOffline(true);
   await page.reload({waitUntil:'domcontentloaded'});await expectReady(page);
-  await page.locator('[data-nav="memory"]').click();
+  await page.locator('.bottom-nav [data-nav="memory"]').click();
   await expect(page.locator('[data-story="story-forxa"]')).toBeVisible();
   await page.locator('[data-story="story-forxa"]').click();
   await expect(page.locator('#poiSheet')).toContainText('Os Ferreiros');
@@ -247,7 +247,7 @@ test('Memoria conserva una columna legible en pantalla estrecha y modo oscuro',a
   await page.goto('/?mode=visitor');await expectReady(page);
   await page.locator('[data-nav="more"]').click();
   await page.locator('#appearanceSelect').selectOption('dark');
-  await page.locator('[data-nav="memory"]').click();
+  await page.locator('.bottom-nav [data-nav="memory"]').click();
   const card=page.locator('#memoryList .memory-card').first();
   await expect(card).toBeVisible();
   const layout=await card.evaluate(el=>{
@@ -258,4 +258,21 @@ test('Memoria conserva una columna legible en pantalla estrecha y modo oscuro',a
   expect(layout.pWidth).toBeGreaterThan(layout.width*.8);
   expect(layout.pTop).toBeGreaterThanOrEqual(layout.titleBottom);
   expect(layout.overflow).toBeLessThanOrEqual(1);
+});
+
+test('la portada abre cinco apartados y permite volver al inicio',async({page})=>{
+  await page.setViewportSize({width:360,height:800});
+  await page.goto('/?mode=visitor');await expectReady(page);
+  await expect(page.locator('#homeScreen')).toBeVisible();
+  await expect(page.locator('.bottom-nav button')).toHaveCount(5);
+  for(const name of ['explore','routes','memory','adventures','agenda']){
+    await page.locator('#homeScreen [data-nav="'+name+'"]').click();
+    await expect(page.locator('body')).toHaveAttribute('data-view',name);
+    await expect(page.locator('#homeScreen')).toBeHidden();
+    await expect(page.locator('.drawer-view.active')).toBeVisible();
+    await page.locator('.home-brand').click();
+    await expect(page.locator('#homeScreen')).toBeVisible();
+  }
+  await page.locator('.settings-nav').click();
+  await expect(page.locator('#panelMore')).toBeVisible();
 });
