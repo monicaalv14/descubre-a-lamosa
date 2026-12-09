@@ -100,5 +100,60 @@
       "POI-055",
       "POI-060"
     ]
+  },
+  {
+    "id": "story-forxa",
+    "year": "Memoria oral",
+    "title_es": "A forxa dos Ferreiros",
+    "title_gl": "A forxa dos Ferreiros",
+    "summary_es": "Un testimonio vecinal sitúa la fragua de Os Ferreiros en Corzós y señala que todavía se conservan portales fabricados por ellos. Ubicación exacta y fechas pendientes.",
+    "summary_gl": "Un testemuño veciñal sitúa a forxa dos Ferreiros en Corzós e sinala que aínda se conservan portais feitos por eles. Localización exacta e datas pendentes.",
+    "poi_ids": [],
+    "source_status": "oral",
+    "category": "oficios"
+  },
+  {
+    "id": "story-forno",
+    "year": "Memoria oral",
+    "title_es": "O Forno do Regueiro",
+    "title_gl": "O Forno do Regueiro",
+    "summary_es": "La memoria vecinal recuerda una antigua panadería en O Regueiro, conocida como O Forno. Pendiente de localizar y documentar.",
+    "summary_gl": "A memoria veciñal lembra unha antiga panadaría no Regueiro, coñecida como O Forno. Pendente de localizar e documentar.",
+    "poi_ids": [],
+    "source_status": "oral",
+    "category": "oficios"
+  },
+  {
+    "id": "story-oficios",
+    "year": "Memoria oral",
+    "title_es": "Oficios desaparecidos",
+    "title_gl": "Oficios desaparecidos",
+    "summary_es": "Los testimonios recuerdan familias de capadores, un serrador, un carpintero ebanista y zapateros. Se investigan sus nombres, talleres y trayectorias.",
+    "summary_gl": "Os testemuños lembran familias de capadores, un serrador, un carpinteiro ebanista e zapateiros. Investíganse os seus nomes, obradoiros e traxectorias.",
+    "poi_ids": [],
+    "source_status": "oral",
+    "category": "oficios"
+  },
+  {
+    "id": "story-cuartel",
+    "year": "Memoria local",
+    "title_es": "El antiguo cuartel",
+    "title_gl": "O antigo cuartel",
+    "summary_es": "El nombre del actual Bar Cuartel recuerda el antiguo cuartel de la Guardia Civil. Su cronología está pendiente de completar.",
+    "summary_gl": "O nome do actual Bar Cuartel lembra o antigo cuartel da Garda Civil. A súa cronoloxía está pendente de completar.",
+    "poi_ids": [],
+    "source_status": "oral",
+    "category": "oficios"
+  },
+  {
+    "id": "story-casas",
+    "year": "Memoria oral",
+    "title_es": "As casas da Lamosa",
+    "title_gl": "As casas da Lamosa",
+    "summary_es": "Los nombres tradicionales de las casas forman parte de la memoria colectiva: Os do Grande, Os de Pedro, Os de Paco, Os Carteles, Os de Peroxo, Os da Rúa Nova, Os da Cancela, Os do Ferreiro, Os do Rulas, Os do Leandro, Os do Bota abaixo, Os do Julias y Os do Carulo. Sus orígenes están pendientes de investigación.",
+    "summary_gl": "Os nomes tradicionais das casas forman parte da memoria colectiva: Os do Grande, Os de Pedro, Os de Paco, Os Carteles, Os de Peroxo, Os da Rúa Nova, Os da Cancela, Os do Ferreiro, Os do Rulas, Os do Leandro, Os do Bota abaixo, Os do Julias e Os do Carulo. As súas orixes están pendentes de investigación.",
+    "poi_ids": [],
+    "source_status": "oral",
+    "category": "casas"
   }
 ]
