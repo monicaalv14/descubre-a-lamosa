@@ -1,12 +1,12 @@
 // Audioguia Santa 0.76 integrada: 16 WAV precargados para uso offline.
-const SHELL='a-lamosa-shell-v132-pois-fix';
-const RUNTIME='a-lamosa-runtime-v132-pois-fix';
+const SHELL='a-lamosa-shell-v133-memory-audio';
+const RUNTIME='a-lamosa-runtime-v133-memory-audio';
 const CORE=[
   './','./index.html','./styles.css?v=127b1','./app.js?v=127b1','./manifest.webmanifest?v=127b1',
   './vendor/maplibre-gl.mjs','./vendor/maplibre-gl-shared.mjs','./vendor/maplibre-gl-worker.mjs','./vendor/maplibre-gl.css','./vendor/jszip.min.js',
   './js/state.js','./js/i18n.js','./js/data.js','./js/map.js','./js/ui.js','./js/routes.js','./js/field.js',
   './js/offline.js','./js/audio.js','./js/contributions.js','./js/diagnostics.js',
-  './data/offline-style.json','./data/generated/online-style.json','./data/trails.json','./data/routes.json','./data/stories.json',
+  './data/offline-style.json','./data/generated/online-style.json','./data/trails.json','./data/routes.json','./data/stories.json','./data/audio-guides.json','./data/route-narratives.json',
   './data/generated/pois-all.json','./data/generated/places-all.json','./data/generated/prg119.geojson',
   './data/generated/via-mariana.geojson','./data/generated/osm-network.geojson','./data/generated/parish.geojson','./data/generated/hydro.geojson','./data/generated/build-info.json',
   './audio/es/poi-001.wav','./audio/es/poi-005.wav','./audio/es/poi-006.wav','./audio/es/poi-007.wav','./audio/es/poi-008.wav','./audio/es/poi-009.wav','./audio/es/poi-010.wav','./audio/es/poi-011.wav','./audio/es/poi-012.wav','./audio/es/poi-013.wav','./audio/es/poi-014.wav','./audio/es/poi-015.wav','./audio/es/poi-016.wav','./audio/es/poi-017.wav','./audio/es/poi-053.wav','./audio/es/poi-057.wav',
@@ -44,7 +44,8 @@ self.addEventListener('fetch',event=>{
     });
     event.waitUntil(fresh.catch(()=>{}));
     event.respondWith((async()=>{
-      const cached=(await caches.match('./index.html',{ignoreSearch:true}))||(await caches.match('./',{ignoreSearch:true}));
+      const shell=await caches.open(SHELL);
+      const cached=(await shell.match('./index.html',{ignoreSearch:true}))||(await shell.match('./',{ignoreSearch:true}));
       if(!cached)return fresh;
       try{return await Promise.race([fresh,delay(1400,cached)]);}catch{return cached;}
     })());
@@ -58,7 +59,8 @@ self.addEventListener('fetch',event=>{
     });
     event.waitUntil(fresh.catch(()=>{}));
     event.respondWith((async()=>{
-      const cached=(await caches.match(req))||(await caches.match(req,{ignoreSearch:true}));
+      const shell=await caches.open(SHELL);
+      const cached=(await shell.match(req))||(await shell.match(req,{ignoreSearch:true}))||(await caches.match(req))||(await caches.match(req,{ignoreSearch:true}));
       if(!cached)return fresh.catch(()=>Response.error());
       try{return await Promise.race([fresh,delay(900,cached)]);}catch{return cached;}
     })());
