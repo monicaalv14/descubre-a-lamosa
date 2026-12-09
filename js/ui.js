@@ -10,6 +10,8 @@ export function initUI(){
   bindNavigation();bindDrawer();bindSheets();bindExplore();bindSettings();renderStories();
   $('#languageSelect').value=S.lang;$('#modeSelect').value=S.mode;$('#appearanceSelect').value=S.appearance;
   applyMode(true);applyAppearance();applyI18n();renderExplore();
+  const initialView=new URLSearchParams(location.search).get('view');
+  openNav(initialView==='explore'||location.hash?'explore':'home');
   window.addEventListener('alm:viewport-pois',e=>{
     renderViewport(e.detail||[]);
     if(!hasExploreIntent())renderExplore();
@@ -31,10 +33,17 @@ function bindNavigation(){
   $('#collapseDrawerBtn').onclick=()=>cycleDrawer();
 }
 export function openNav(name){
+  if(!['home','explore','routes','memory','adventures','agenda','field','more'].includes(name))name='home';
+  if(name==='field'&&S.mode!=='research')name='more';
+  if(S.routeFollow&&name!=='explore'){toast('Finaliza el seguimiento para cambiar de apartado');return;}
   closeSheets();
-  $$('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===name));
+  document.body.dataset.view=name;
+  $('#homeScreen').hidden=name!=='home';
+  $$('[data-nav]').forEach(b=>{const active=b.dataset.nav===name;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
   $$('.drawer-view').forEach(v=>{const active=v.dataset.view===name;v.classList.toggle('active',active);if(active){v.scrollTop=0;v.scrollLeft=0;}});
   setDrawer(name==='explore'?'half':'full');
+  if(name==='home')$('#homeScreen').scrollTop=0;
+  if(name==='explore')requestAnimationFrame(()=>S.map?.resize());
   emit('nav',name);
 }
 function setDrawer(size){
@@ -129,7 +138,7 @@ export function openSheet(id,html,mode='half'){
 export function closeSheets(){
   $$('.entity-sheet').forEach(x=>x.classList.remove('open'));$('#sheetBackdrop').hidden=true;
   clearTimeout(sheetCloseTimer);
-  sheetCloseTimer=setTimeout(()=>$('.entity-sheet').forEach(x=>{if(!x.classList.contains('open'))x.hidden=true;}),210);
+  sheetCloseTimer=setTimeout(()=>$$('.entity-sheet').forEach(x=>{if(!x.classList.contains('open'))x.hidden=true;}),210);
 }
 function bindExplore(){
   $('#searchInput').oninput=e=>{search=normalize(e.target.value.trim());showAll=false;renderExplore();};
