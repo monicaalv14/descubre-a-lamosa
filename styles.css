@@ -267,3 +267,40 @@ body.route-following .bottom-nav{opacity:.28;pointer-events:none}
   .drawer.full .drawer-view.active{height:calc(100% - 52px)}
   .drawer-view{overflow-x:hidden}
 }
+
+/* Home portal: existing map stays mounted, non-map pages have their own reading area. */
+.home-brand{display:flex;align-items:center;gap:8px;min-width:0;background:none;color:inherit;border:0;text-align:left;padding:0;cursor:pointer}
+.home-brand>svg{width:24px;height:24px;flex-shrink:0}.home-brand span{min-width:0}.home-brand strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.settings-nav svg{width:21px;height:21px;display:block}
+.top-actions{flex-shrink:0}
+.home-screen{position:absolute;inset:0;z-index:25;background:var(--surface-solid);color:var(--text);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.home-screen[hidden]{display:none!important}
+.home-inner{max-width:740px;margin:0 auto;padding:16px 14px 28px}
+.home-hero{background:linear-gradient(125deg,#18382b,#315e48);color:#fff;border-radius:20px;padding:20px 17px;margin-bottom:14px}
+.home-hero>span{display:block;font-size:10px;letter-spacing:.1em;color:#d0e3d6;font-weight:650}
+.home-hero h1{font-size:clamp(23px,6.6vw,34px);line-height:1.13;margin:9px 0}
+.home-hero p{margin:0;color:#e0ede4;font-size:14px;line-height:1.45}
+.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.home-card{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;background:var(--panel);color:var(--text);cursor:pointer}
+.home-visual{display:grid;place-items:center;position:relative;overflow:hidden;aspect-ratio:16/10;background:linear-gradient(145deg,#345b46,#193a2c);color:#eaf1e9}
+.home-visual img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.home-visual svg{width:44px;height:44px;z-index:1;filter:drop-shadow(0 1px 5px #0005)}
+.home-visual.has-photo svg{align-self:end;justify-self:start;margin:9px;width:25px;height:25px;background:#19382ebd;padding:4px;border-radius:6px;box-sizing:content-box}
+.home-routes .home-visual{background:linear-gradient(145deg,#52715b,#244c42)}
+.home-memory .home-visual{background:linear-gradient(140deg,#a18a69,#594a34)}
+.home-adventures .home-visual{background:linear-gradient(135deg,#44675f,#28463d)}
+.home-copy{display:flex;flex-direction:column;gap:5px;padding:12px;min-width:0}
+.home-copy strong,.home-agenda strong{font-size:18px;line-height:1.25}
+.home-copy small,.home-agenda small{font-size:13px;line-height:1.4;color:var(--muted);overflow-wrap:break-word}
+.home-agenda{display:flex;align-items:center;gap:12px;width:100%;margin-top:11px;padding:15px 13px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);text-align:left;cursor:pointer}
+.home-agenda>svg{width:30px;height:30px;flex-shrink:0}.home-agenda>span:nth-child(2){flex:1;display:grid;gap:5px;min-width:0}.home-agenda>span:last-child{font-size:26px}
+.home-credit{font-size:10px;color:var(--muted);line-height:1.5;margin:12px 0 0}.home-credit a{color:inherit}
+.home-empty{padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--text)}.home-empty h2{font-size:17px;margin-top:0}.home-empty p{font-size:14px;line-height:1.5}
+.bottom-nav button{min-width:0;padding:5px 1px}.bottom-nav button .nav-icon{display:grid;place-items:center;width:25px;height:25px}.nav-icon svg{width:23px;height:23px}.bottom-nav button span:last-child{font-size:clamp(9px,2.65vw,11px);white-space:nowrap}
+body[data-view="home"] #drawer{visibility:hidden}
+body[data-view]:not([data-view="explore"]) .map-stage{visibility:hidden}
+body[data-view]:not([data-view="explore"]):not([data-view="home"]) #drawer{position:absolute;inset:0;height:100%!important;max-height:none;transform:none!important;border-radius:0;box-shadow:none;border:0}
+body[data-view]:not([data-view="explore"]) #drawer .drawer-handle{display:none}
+body[data-view]:not([data-view="explore"]) #drawer .drawer-view.active{height:100%;padding:14px 14px 30px}
+@media(min-width:900px){body[data-view]:not([data-view="explore"]) .bottom-nav{width:100%;left:0;right:0;position:fixed}body[data-view]:not([data-view="explore"]) .app-shell{height:calc(100dvh - 58px - 66px)}body[data-view]:not([data-view="explore"]) #drawer .drawer-view.active{max-width:900px;margin:auto}}
+@media(max-width:360px){.home-inner{padding:10px}.home-copy{padding:10px}.home-copy strong{font-size:16px}.home-brand strong{font-size:15px}.home-brand>svg{width:19px;height:19px}}
