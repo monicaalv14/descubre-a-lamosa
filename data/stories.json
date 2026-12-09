@@ -155,5 +155,75 @@
     "poi_ids": [],
     "source_status": "oral",
     "category": "casas"
+  },
+  {
+    "id": "story-cererias",
+    "category": "oficios",
+    "year": "1913",
+    "title_es": "Las trece cererías",
+    "title_gl": "As trece cerarías",
+    "summary_es": "El Anuario General de España de 1913 registra trece cererías en A Lamosa. Son establecimientos anunciados, no un censo de todos los trabajadores.",
+    "summary_gl": "O Anuario General de España de 1913 rexistra trece cerarías na Lamosa. Son establecementos anunciados, non un censo de todos os traballadores.",
+    "poi_ids": [
+      "POI-017",
+      "POI-020"
+    ],
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E15",
+    "source_status": "documented"
+  },
+  {
+    "id": "story-curadoiros",
+    "category": "oficios",
+    "year": "s. XIX–XX",
+    "title_es": "El blanqueo de la cera",
+    "title_gl": "O branqueo da cera",
+    "summary_es": "El estudio de la cerería identifica seis eiras, dos elevadas. La cera se extendía en lascas al sol durante unos ocho días; se volteaba y regaba según las condiciones.",
+    "summary_gl": "O estudo da ceraría identifica seis eiras, dúas elevadas. A cera estendíase en lascas ao sol durante uns oito días; virábase e regábase segundo as condicións.",
+    "poi_ids": [
+      "POI-018",
+      "POI-019",
+      "POI-020"
+    ],
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E15, E16",
+    "source_status": "documented"
+  },
+  {
+    "id": "story-seraos",
+    "category": "costumbres",
+    "year": "Memoria oral",
+    "title_es": "Seraos y folladas",
+    "title_gl": "Seraos e folladas",
+    "summary_es": "El Libro da Lamosa recuerda reuniones de invierno, aguinaldos con música y comida, y jóvenes que se ayudaban de casa en casa a quitar las hojas del maíz.",
+    "summary_gl": "O Libro da Lamosa lembra reunións de inverno, aguinaldos con música e comida, e mozos que se axudaban de casa en casa a esfollar o millo.",
+    "poi_ids": [],
+    "source": "Historia y memoria de A Lamosa (05/10/2026), L",
+    "source_status": "oral"
+  },
+  {
+    "id": "story-sanxoan",
+    "category": "costumbres",
+    "year": "Tradición",
+    "title_es": "San Xoán",
+    "title_gl": "San Xoán",
+    "summary_es": "El Libro da Lamosa recuerda el ramo de la cofradía, música y baile, agua con flores y hierbas al sereno y bromas juveniles con carros y cancelas. No se presupone que todas estas prácticas sigan vigentes.",
+    "summary_gl": "O Libro da Lamosa lembra o ramo da confraría, música e baile, auga con flores e herbas ao sereno e brincadeiras con carros e cancelas. Non se presupón que todas estas prácticas sigan vixentes.",
+    "poi_ids": [],
+    "source": "Historia y memoria de A Lamosa (05/10/2026), L",
+    "source_status": "oral"
+  },
+  {
+    "id": "story-romeria",
+    "category": "costumbres",
+    "year": "2015",
+    "title_es": "La romería del Libramento",
+    "title_gl": "A romaría do Libramento",
+    "summary_es": "Una crónica de 2015 recoge la entrega de cintas bendecidas a embarazadas, pasadas por el manto de la Virgen. Es un testimonio de aquel año, no un calendario actual.",
+    "summary_gl": "Unha crónica de 2015 recolle a entrega de cintas bendicidas a embarazadas, pasadas polo manto da Virxe. É un testemuño daquel ano, non un calendario actual.",
+    "poi_ids": [
+      "POI-002",
+      "POI-005"
+    ],
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E85",
+    "source_status": "documented"
   }
 ]
