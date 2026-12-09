@@ -289,9 +289,14 @@ export function openField(r){
   $('#editFieldBtn').onclick=()=>{closeSheets();openNav('field');emit('field-edit',r);};
 }
 function renderStories(){
-  const host=$('#storiesList');if(!host)return;host.innerHTML=S.stories.map(s=>'<article class="timeline-item"><small>'+esc(s.year)+'</small><h3>'+esc(S.lang==='gl'?s.title_gl:s.title_es)+'</h3><p>'+esc(S.lang==='gl'?s.summary_gl:s.summary_es)+'</p><button class="story-map" data-story="'+esc(s.id)+'">Ver lugares</button></article>').join('');
-  $$('[data-story]').forEach(b=>b.onclick=()=>{const st=S.stories.find(x=>x.id===b.dataset.story);if(!st)return;const ids=new Set(st.poi_ids||[]),pois=S.pois.filter(x=>ids.has(x.id)&&x.coordinates);if(pois.length){closeSheets();openNav('explore');selectedCategories.clear();const xs=pois.map(p=>p.coordinates[0]),ys=pois.map(p=>p.coordinates[1]);
-    S.map?.fitBounds([[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]],{padding:70,maxZoom:16});}});
+  const host=$('#storiesList');if(!host)return;
+  const gl=S.lang==='gl';
+  host.innerHTML=S.stories.map(s=>'<article class="timeline-item"><small>'+esc(s.year)+'</small><h3>'+esc(gl?s.title_gl:s.title_es)+'</h3><p>'+esc(gl?s.summary_gl:s.summary_es)+'</p><button class="story-map" data-story="'+esc(s.id)+'">'+(gl?'Ler historia':'Leer historia')+'</button></article>').join('');
+  $$('[data-story]').forEach(b=>b.onclick=()=>{const st=S.stories.find(x=>x.id===b.dataset.story);if(!st)return;const ids=new Set(st.poi_ids||[]),pois=S.pois.filter(x=>ids.has(x.id)&&x.coordinates&&visiblePois().some(p=>p.id===x.id));
+    const title=gl?st.title_gl:st.title_es,summary=gl?st.summary_gl:st.summary_es;
+    openSheet('#poiSheet','<div class="sheet-title"><div><span class="eyebrow">'+esc(st.year)+'</span><h2>'+esc(title)+'</h2></div></div><p>'+esc(summary)+'</p>'+(st.source_status==='oral'?'<p class="section-note">'+(gl?'Memoria oral · documentación pendente':'Memoria oral · documentación pendiente')+'</p>':'')+(pois.length?'<button id="storyShowMap" class="primary-btn">'+(gl?'Ver lugares':'Ver lugares')+'</button>':''),'half');
+    const mapBtn=$('#storyShowMap');if(mapBtn)mapBtn.onclick=()=>{openNav('explore');selectedCategories.clear();const xs=pois.map(p=>p.coordinates[0]),ys=pois.map(p=>p.coordinates[1]);S.map?.fitBounds([[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]],{padding:70,maxZoom:16});};
+  });
 }
 function shareLink(title,hash){
   const u=new URL(location.origin+location.pathname),v=new URLSearchParams(location.search).get('v');
