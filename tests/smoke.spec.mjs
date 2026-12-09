@@ -212,3 +212,32 @@ test('arrastre táctil real mueve el panel de forma continua',async({page,contex
   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
   await expect(drawer).not.toHaveClass(/dragging/);
 });
+
+test('Memoria abre artículos, filtra y muestra el texto completo',async({page})=>{
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('/?mode=visitor');await expectReady(page);
+  await page.locator('[data-nav="memory"]').click();
+  await expect(page.locator('#panelMemory')).toBeVisible();
+  await page.locator('#memorySearch').fill('Vicente Onterelo');
+  await expect(page.locator('[data-story="story-escuelas"]')).toBeVisible();
+  await page.locator('[data-story="story-escuelas"]').click();
+  await expect(page.locator('#poiSheet')).toHaveClass(/open/);
+  await expect(page.locator('#poiSheet')).toContainText('Vicente Onterelo');
+  await expect(page.locator('#poiSheet .memory-article')).toBeVisible();
+  await page.waitForTimeout(300);
+  await expect(page.locator('#poiSheet')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('Memoria y relatos se precargan para consultar sin conexión',async({page,context})=>{
+  await page.goto('/?mode=visitor');await expectReady(page);
+  await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
+  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  await context.setOffline(true);
+  await page.reload({waitUntil:'domcontentloaded'});await expectReady(page);
+  await page.locator('[data-nav="memory"]').click();
+  await expect(page.locator('[data-story="story-forxa"]')).toBeVisible();
+  await page.locator('[data-story="story-forxa"]').click();
+  await expect(page.locator('#poiSheet')).toContainText('Os Ferreiros');
+  await context.setOffline(false);
+});
