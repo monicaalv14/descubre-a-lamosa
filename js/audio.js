@@ -11,12 +11,16 @@ let routeStopState=new Map();
 let routeNarrationState={routeId:null,started:false,nextAnnounced:null,lastTransitionAt:0,finished:false};
 const DEFAULT_RATE=.94;
 
+export function isAudioBusy(){return audioBusy;}
+let manualGuideActive=false;
 export function initAudio(){
   window.addEventListener('alm:speak-poi',e=>speakPoi(e.detail));
   window.addEventListener('alm:stop-audio',()=>stopSpeech(false));
   window.addEventListener('alm:lang',()=>{refreshVoices();updateVoiceHint();});
-  window.addEventListener('alm:route-follow-start',e=>{activeNarratedRoute=e.detail?.routeId||e.detail?.id||null;routeStopState.clear();routeNarrationState={routeId:activeNarratedRoute,started:false,nextAnnounced:null,lastTransitionAt:0,finished:false};stopAuto(false);if(localStorage.getItem('aLamosaAutoAudio')==='1'){speakRouteIntro(activeNarratedRoute);startAuto();}});
+  window.addEventListener('alm:route-follow-start',e=>{activeNarratedRoute=e.detail?.routeId||e.detail?.id||null;routeStopState.clear();routeNarrationState={routeId:activeNarratedRoute,started:false,nextAnnounced:null,lastTransitionAt:0,finished:false};stopAuto(false);});
   window.addEventListener('alm:route-follow-stop',()=>{activeNarratedRoute=null;routeStopState.clear();routeNarrationState={routeId:null,started:false,nextAnnounced:null,lastTransitionAt:0,finished:false};if(localStorage.getItem('aLamosaAutoAudio')==='1')startAuto();});
+  window.addEventListener('alm:route-guide-start',()=>{manualGuideActive=true;stopAuto(false);stopSpeech(false);});
+  window.addEventListener('alm:route-guide-stop',()=>{manualGuideActive=false;stopSpeech(false);if(localStorage.getItem('aLamosaAutoAudio')==='1')startAuto();});
   setupSettings();
   refreshVoices();
   if('speechSynthesis'in window){
@@ -118,9 +122,10 @@ export async function speakPoi(p){
       const loaded=await audioFromCachedFile(recorded,requestToken);
       if(requestToken!==speakingToken||!loaded)return;
       activeAudio=loaded;
-      activeAudio.onended=()=>{releaseActiveAudioUrl();emitAudioState('idle',p);};
-      activeAudio.onerror=()=>{releaseActiveAudioUrl();activeAudio=null;speakWithDeviceVoice(p);};
-      await activeAudio.play();
+      loaded.onended=()=>{if(requestToken!==speakingToken)return;activeAudio=null;releaseActiveAudioUrl();emitAudioState('idle',p);};
+      loaded.onerror=()=>{if(requestToken!==speakingToken)return;releaseActiveAudioUrl();activeAudio=null;speakWithDeviceVoice(p);};
+      await loaded.play();
+      if(requestToken!==speakingToken)return;
       emitAudioState('playing',p,'recorded');
       return;
     }catch(e){if(requestToken!==speakingToken)return;recordError(e,'recorded-audio');activeAudio=null;}
@@ -175,19 +180,21 @@ function recordedAudioFor(p){
 export function stopSpeech(showToast=false){
   speakingToken++;
   try{speechSynthesis?.cancel?.();}catch{}
-  if(activeAudio){try{activeAudio.pause();activeAudio.currentTime=0;}catch{}activeAudio=null;}releaseActiveAudioUrl();
+  if(activeAudio){try{activeAudio.onended=null;activeAudio.onerror=null;activeAudio.pause();activeAudio.currentTime=0;}catch{}activeAudio=null;}releaseActiveAudioUrl();
   if(showToast)toast('Audioguía detenida');
   emitAudioState('idle');
 }
 async function speakSample(){
   stopSpeech(false);
-  const sample='audio/es/poi-001.wav';
+  const token=speakingToken;audioBusy=true;
   try{
-    activeAudio=await audioFromCachedFile('audio/es/poi-001.wav');
-    activeAudio.onended=()=>{releaseActiveAudioUrl();emitAudioState('idle');};
-    activeAudio.onerror=()=>{releaseActiveAudioUrl();activeAudio=null;toast('No se pudo reproducir la muestra de Santa');};
-    await activeAudio.play();
-  }catch(e){recordError(e,'santa-sample');activeAudio=null;toast('No se pudo reproducir la muestra de Santa');}
+    const audio=await audioFromCachedFile('audio/es/poi-001.wav',token);
+    if(token!==speakingToken||!audio)return;
+    activeAudio=audio;
+    audio.onended=()=>{if(token!==speakingToken)return;activeAudio=null;releaseActiveAudioUrl();emitAudioState('idle');};
+    await audio.play();
+    if(token===speakingToken)emitAudioState('playing',null,'recorded');
+  }catch(e){if(token!==speakingToken)return;recordError(e,'santa-sample');activeAudio=null;releaseActiveAudioUrl();emitAudioState('idle');toast('No se pudo reproducir la muestra de Santa');}
 }
 async function audioFromCachedFile(path,token=speakingToken){
   const response=await fetch(path,{cache:'force-cache'});
@@ -206,7 +213,7 @@ function emitAudioState(state,p=null,source=null){
   window.dispatchEvent(new CustomEvent('alm:audio-state',{detail:{state,poiId:p?.id||null,source}}));
 }
 function startAuto(){
-  if(watch!=null||!navigator.geolocation)return;
+  if(watch!=null||!navigator.geolocation||S.routeFollow||manualGuideActive)return;
   watch=navigator.geolocation.watchPosition(pos=>{
     if(audioBusy||pos.coords.accuracy>50)return;
     const c=[pos.coords.longitude,pos.coords.latitude];
