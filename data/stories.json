@@ -225,5 +225,81 @@
     ],
     "source": "Historia y memoria de A Lamosa (05/10/2026), E85",
     "source_status": "documented"
+  },
+  {
+    "id": "story-escuelas",
+    "category": "historia",
+    "year": "1874–1972",
+    "title_es": "Las escuelas de A Lamosa",
+    "title_gl": "As escolas da Lamosa",
+    "summary_es": "La Gaceta de Madrid de 16 de diciembre de 1874 incluye una escuela pública de Lamosa y al maestro Vicente Onterelo. En 1893 consta una escuela incompleta de niñas; en 1928 se documentan nuevas unidades escolares. En 1971–1972 se suprimieron administrativamente unidades de Corzós y O Regueiro. Estas referencias no identifican por sí solas todos los edificios escolares.",
+    "summary_gl": "A Gaceta de Madrid do 16 de decembro de 1874 inclúe unha escola pública da Lamosa e o mestre Vicente Onterelo. En 1893 consta unha escola incompleta de nenas; en 1928 documéntanse novas unidades escolares. En 1971–1972 suprimíronse administrativamente unidades de Corzós e O Regueiro. Estas referencias non identifican por si soas todos os edificios escolares.",
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E34, E101, E111, E21",
+    "source_status": "documented",
+    "related_ids": [
+      "story-josegil"
+    ],
+    "poi_ids": []
+  },
+  {
+    "id": "story-poblacion",
+    "category": "historia",
+    "year": "1826",
+    "title_es": "Una parroquia de 446 habitantes",
+    "title_gl": "Unha parroquia de 446 habitantes",
+    "summary_es": "El diccionario de Miñano publica en 1826 una población de 446 habitantes y 98 vecinos para A Lamosa. Vecinos y habitantes son categorías distintas; no deben sumarse. Es una referencia histórica, no una cifra actual.",
+    "summary_gl": "O dicionario de Miñano publica en 1826 unha poboación de 446 habitantes e 98 veciños para A Lamosa. Veciños e habitantes son categorías distintas; non se deben sumar. É unha referencia histórica, non unha cifra actual.",
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E124",
+    "source_status": "documented",
+    "related_ids": [
+      "story-parroquia"
+    ],
+    "poi_ids": []
+  },
+  {
+    "id": "story-comunicaciones",
+    "category": "historia",
+    "year": "1834–1980",
+    "title_es": "De los caminos al autobús",
+    "title_gl": "Dos camiños ao autobús",
+    "summary_es": "Madoz describe un tramo difícil de la carretera proyectada entre Melón y Lamosa, cuya obra general comenzó en 1834. En 1971–1972 se documentan el ensanche de la N-120 y la concesión del autobús A Cañiza–Lamosa. En 1980 consta un servicio postal entre ambas localidades. Las concesiones no prueban por sí solas la continuidad de los servicios.",
+    "summary_gl": "Madoz describe un tramo difícil da estrada proxectada entre Melón e Lamosa, cuxa obra xeral comezou en 1834. En 1971–1972 documéntanse o ensanche da N-120 e a concesión do autobús A Cañiza–Lamosa. En 1980 consta un servizo postal entre ambas localidades. As concesións non proban por si soas a continuidade dos servizos.",
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E3, E23, E54, E103",
+    "source_status": "documented",
+    "related_ids": [
+      "story-arrieria"
+    ],
+    "poi_ids": []
+  },
+  {
+    "id": "story-sindicato",
+    "category": "historia",
+    "year": "1920–1927",
+    "title_es": "El sindicato agrícola",
+    "title_gl": "O sindicato agrícola",
+    "summary_es": "El cuaderno recoge la creación de un sindicato agrícola en 1920 y referencias en memorias de 1923 y 1927. Quedan por estudiar sus socios, actividades y sede.",
+    "summary_gl": "O caderno recolle a creación dun sindicato agrícola en 1920 e referencias en memorias de 1923 e 1927. Quedan por estudar os seus socios, actividades e sede.",
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E98, E100",
+    "source_status": "documented",
+    "related_ids": [
+      "story-oficios"
+    ],
+    "poi_ids": []
+  },
+  {
+    "id": "story-cine",
+    "category": "personajes",
+    "year": "1921–1926",
+    "title_es": "José Gil y Carmiña",
+    "title_gl": "José Gil e Carmiña",
+    "summary_es": "Una fotografía del regreso de José Gil a A Lamosa apareció en 1921. El dossier recoge noticias del rodaje de Carmiña en 1925 y su catalogación en 1926. No se han identificado aquí todas las localizaciones del rodaje.",
+    "summary_gl": "Unha fotografía do regreso de José Gil á Lamosa apareceu en 1921. O dossier recolle noticias da rodaxe de Carmiña en 1925 e a súa catalogación en 1926. Non se identificaron aquí todas as localizacións da rodaxe.",
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E22, E119, E24",
+    "source_status": "documented",
+    "related_ids": [
+      "story-josegil",
+      "story-cuartel"
+    ],
+    "poi_ids": []
   }
 ]
