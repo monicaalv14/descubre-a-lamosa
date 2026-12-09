@@ -1,6 +1,7 @@
 import {S,$,toast,distanceM,recordError} from './state.js';
 
 let watch=null;
+let audioBusy=false;
 let activeAudio=null;
 let activeAudioUrl=null;
 let speakingToken=0;
@@ -108,23 +109,27 @@ function updateVoiceHint(){
 export async function speakPoi(p){
   if(!p)return;
   stopSpeech(false);
+  const requestToken=speakingToken;
+  audioBusy=true;
   const guide=guideFor(p);
   const recorded=recordedAudioFor(p);
   if(recorded){
     try{
-      activeAudio=await audioFromCachedFile(recorded);
+      const loaded=await audioFromCachedFile(recorded,requestToken);
+      if(requestToken!==speakingToken||!loaded)return;
+      activeAudio=loaded;
       activeAudio.onended=()=>{releaseActiveAudioUrl();emitAudioState('idle',p);};
       activeAudio.onerror=()=>{releaseActiveAudioUrl();activeAudio=null;speakWithDeviceVoice(p);};
       await activeAudio.play();
       emitAudioState('playing',p,'recorded');
       return;
-    }catch(e){recordError(e,'recorded-audio');activeAudio=null;}
+    }catch(e){if(requestToken!==speakingToken)return;recordError(e,'recorded-audio');activeAudio=null;}
   }
   speakWithDeviceVoice(p);
 }
 function speakWithDeviceVoice(p){
-  if(!('speechSynthesis'in window)){toast('La voz no está disponible en este dispositivo');return;}
-  const text=buildText(p);if(!text)return;
+  if(!('speechSynthesis'in window)){toast('La voz no está disponible en este dispositivo');emitAudioState('idle',p);return;}
+  const text=buildText(p);if(!text){emitAudioState('idle',p);return;}
   const token=++speakingToken,chunks=segmentText(text);
   emitAudioState('playing',p,'tts');
   speakChunks(chunks,p,token,0);
@@ -184,11 +189,12 @@ async function speakSample(){
     await activeAudio.play();
   }catch(e){recordError(e,'santa-sample');activeAudio=null;toast('No se pudo reproducir la muestra de Santa');}
 }
-async function audioFromCachedFile(path){
+async function audioFromCachedFile(path,token=speakingToken){
   const response=await fetch(path,{cache:'force-cache'});
   if(!response.ok)throw new Error('Audio HTTP '+response.status);
   const blob=await response.blob();
   if(!blob.size)throw new Error('Audio vacío');
+  if(token!==speakingToken)return null;
   releaseActiveAudioUrl();
   activeAudioUrl=URL.createObjectURL(blob);
   const audio=new Audio(activeAudioUrl);audio.preload='auto';
@@ -196,14 +202,16 @@ async function audioFromCachedFile(path){
 }
 function releaseActiveAudioUrl(){if(activeAudioUrl){try{URL.revokeObjectURL(activeAudioUrl);}catch{}activeAudioUrl=null;}}
 function emitAudioState(state,p=null,source=null){
+  audioBusy=state==='playing';
   window.dispatchEvent(new CustomEvent('alm:audio-state',{detail:{state,poiId:p?.id||null,source}}));
 }
 function startAuto(){
   if(watch!=null||!navigator.geolocation)return;
   watch=navigator.geolocation.watchPosition(pos=>{
+    if(audioBusy||pos.coords.accuracy>50)return;
     const c=[pos.coords.longitude,pos.coords.latitude];
     const routeNear=activeNarratedRoute?nextRouteStop(c,activeNarratedRoute):null;
-    if(routeNear){speakPoi(routeNear);announceUpcomingAfter(routeNear.id,activeNarratedRoute);return;}
+    if(routeNear){speakPoi(routeNear);emitRouteGuideProgress(c,activeNarratedRoute);return;}
     if(activeNarratedRoute){updateRouteNarration(c,activeNarratedRoute);emitRouteGuideProgress(c,activeNarratedRoute);}
     if(activeNarratedRoute)return;
     const near=S.pois.filter(p=>p.coordinates&&!S.audioSpoken.has(p.id))
