@@ -244,3 +244,26 @@ body.route-following .bottom-nav{opacity:.28;pointer-events:none}
 .narrated-stop-list{display:grid;gap:7px}.narrated-stop{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:8px;border:1px solid #e1dcd1;background:#fff;border-radius:11px;padding:8px}.narrated-stop.done{opacity:.62}.narrated-stop-index{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#eef2ed;font-size:11px;font-weight:900}.narrated-stop button{padding:7px 9px}
 
 .memory-search{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:inherit;margin-bottom:5px}.memory-card{background:var(--panel);color:inherit;cursor:default}.memory-card p{font-size:13px;line-height:1.55;margin:7px 0 10px}.memory-card strong{font-size:16px;margin-top:4px}.memory-card .soft-btn{font-size:12px}.memory-card small{color:var(--muted)}
+
+/* Memoria: independent vertical cards, never inherit the route grid. */
+#panelMemory{overflow-x:hidden;color:var(--text);min-width:0}
+#memoryList{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
+#memoryList .memory-card{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0;width:100%;box-sizing:border-box;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-solid);color:var(--text);text-align:left}
+#memoryList .memory-card>*{min-width:0;max-width:100%;white-space:normal;overflow-wrap:break-word;word-break:normal}
+#memoryList .memory-card strong{font-size:16px;line-height:1.35;margin:0}
+#memoryList .memory-card p{font-size:14px;line-height:1.55;margin:0}
+#memoryList .memory-card .soft-btn{align-self:flex-start;min-height:44px;font-size:13px}
+#memoryFilters{max-width:100%;min-width:0}
+#memorySearch{box-sizing:border-box;min-height:44px;color:var(--text);background:var(--surface-solid)}
+.memory-article p{font-size:15px;line-height:1.65;overflow-wrap:break-word}
+.memory-related{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.filter-mini{color:var(--text);opacity:1}
+.bottom-nav button{color:var(--muted)}
+.bottom-nav button.active{color:var(--green2)}
+.bottom-nav button .nav-icon{font-size:19px}
+#panelMemory .filter-chip:not(.active){color:var(--text);background:var(--surface-solid);border-color:var(--line)}
+#panelMemory .filter-chip.active{background:var(--green2);color:white}
+@media(max-width:899px){
+  .drawer.full .drawer-view.active{height:calc(100% - 52px)}
+  .drawer-view{overflow-x:hidden}
+}
