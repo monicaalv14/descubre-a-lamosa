@@ -157,7 +157,7 @@ async function importGpx(e){
   try{
     const text=await file.text(),coords=[];for(const m of text.matchAll(/<(?:trkpt|rtept)\b[^>]*lat=["']([^"']+)["'][^>]*lon=["']([^"']+)["'][^>]*>/gi))coords.push([Number(m[2]),Number(m[1])]);
     if(coords.length<2)throw new Error('GPX sin puntos suficientes');
-    const geo={type:'FeatureCollection',features:[{type:'Feature',properties:{name:file.name},geometry:{type:'LineString',coordinates:coords}}]};showImportedGeoJSON(geo);toast('GPX importado · '+coords.length+' puntos');closeSheets();
+    const geo={type:'FeatureCollection',features:[{type:'Feature',properties:{name:file.name},geometry:{type:'LineString',coordinates:coords}}]};openNav('explore');showImportedGeoJSON(geo);toast('GPX importado · '+coords.length+' puntos');closeSheets();
   }catch(err){recordError(err,'gpx-import');toast('No se pudo importar el GPX');}e.target.value='';
 }
 function shareRoute(r){
