@@ -331,8 +331,15 @@
     "summary_es": "El Libro da Lamosa recuerda reuniones de invierno, aguinaldos con música y comida, y jóvenes que se ayudaban de casa en casa a quitar las hojas del maíz.",
     "summary_gl": "O Libro da Lamosa lembra reunións de inverno, aguinaldos con música e comida, e mozos que se axudaban de casa en casa a esfollar o millo.",
     "poi_ids": [],
-    "source": "Historia y memoria de A Lamosa (05/10/2026), L",
-    "source_status": "oral"
+    "source": "Historia y memoria de A Lamosa (05/10/2026), L, parte 1, pp. 4–6 e 23–25",
+    "source_status": "oral",
+    "body_es": "El autor del Libro da Lamosa recuerda pedir el aguinaldo por Reyes y Carnaval, compartir chorizos, castañas y vino, y tocar acordeón y pandereta. La taberna era un espacio de encuentro y de partidas de cartas. En un comercio frente a la iglesia se jugaba a una lotería parecida al bingo. En las folladas, los jóvenes ayudaban de casa en casa y combinaban el trabajo con juegos y conversación. Son recuerdos personales de una época, no una descripción de todas las familias.",
+    "body_gl": "O autor do Libro da Lamosa lembra pedir o aguinaldo por Reis e Entroido, compartir chourizos, castañas e viño, e tocar acordeón e pandeireta. A taberna era un espazo de encontro e de partidas de cartas. Nun comercio fronte á igrexa xogábase a unha lotaría semellante ao bingo. Nas esfolladas, a mocidade axudaba de casa en casa e combinaba o traballo con xogos e conversa. Son lembranzas persoais dunha época, non unha descrición de todas as familias.",
+    "related_ids": [
+      "story-sanxoan",
+      "story-gastronomia",
+      "story-canto"
+    ]
   },
   {
     "id": "story-sanxoan",
@@ -343,8 +350,14 @@
     "summary_es": "El Libro da Lamosa recuerda el ramo de la cofradía, música y baile, agua con flores y hierbas al sereno y bromas juveniles con carros y cancelas. No se presupone que todas estas prácticas sigan vigentes.",
     "summary_gl": "O Libro da Lamosa lembra o ramo da confraría, música e baile, auga con flores e herbas ao sereno e brincadeiras con carros e cancelas. Non se presupón que todas estas prácticas sigan vixentes.",
     "poi_ids": [],
-    "source": "Historia y memoria de A Lamosa (05/10/2026), L",
-    "source_status": "oral"
+    "source": "Historia y memoria de A Lamosa (05/10/2026), L, E47",
+    "source_status": "oral",
+    "body_es": "El ramo adornado pasaba entre miembros de una cofradía. Durante la noche del 23 se dejaban al sereno agua, flores y hierbas para lavarse al día siguiente. El libro recuerda también las bromas de mover carros y cancelas. Una convocatoria vecinal de 2010 documenta la continuidad del encuentro, pero no de todos sus ritos antiguos.",
+    "body_gl": "O ramo adornado pasaba entre membros dunha confraría. Durante a noite do 23 deixábanse ao sereno auga, flores e herbas para lavarse ao día seguinte. O libro lembra tamén as brincadeiras de mover carros e cancelas. Unha convocatoria veciñal de 2010 documenta a continuidade do encontro, pero non de todos os seus ritos antigos.",
+    "related_ids": [
+      "story-seraos",
+      "story-festas"
+    ]
   },
   {
     "id": "story-romeria",
@@ -380,7 +393,9 @@
     "source": "Historia y memoria de A Lamosa (05/10/2026), E34, E101, E111, E24, E19, E21",
     "source_status": "documented",
     "related_ids": [
-      "story-josegil"
+      "story-josegil",
+      "story-comunicaciones",
+      "story-luz"
     ],
     "poi_ids": [],
     "body_es": "En 1926 se documenta el traslado del maestro Ángel García López desde Lamosa. En 1934 aparecen vacantes para una escuela mixta en Corzós y otra unitaria en A Lamosa. Estos documentos ayudan a reconstruir la evolución de la enseñanza rural, pero no permiten precisar la ubicación de todos los edificios ni la fecha efectiva del último día de clase. Los testimonios de antiguos alumnos pueden aportar fotografías y recuerdos de las aulas.",
@@ -394,12 +409,16 @@
     "title_gl": "Unha parroquia de 446 habitantes",
     "summary_es": "El diccionario de Miñano publica en 1826 una población de 446 habitantes y 98 vecinos para A Lamosa. Vecinos y habitantes son categorías distintas; no deben sumarse. Es una referencia histórica, no una cifra actual.",
     "summary_gl": "O dicionario de Miñano publica en 1826 unha poboación de 446 habitantes e 98 veciños para A Lamosa. Veciños e habitantes son categorías distintas; non se deben sumar. É unha referencia histórica, non unha cifra actual.",
-    "source": "Historia y memoria de A Lamosa (05/10/2026), E124",
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E124, E3, E127",
     "source_status": "documented",
     "related_ids": [
-      "story-parroquia"
+      "story-parroquia",
+      "story-casas",
+      "story-emigracion"
     ],
-    "poi_ids": []
+    "poi_ids": [],
+    "body_es": "Madoz contabilizaba hacia 1847 108 vecinos, 504 almas y 112 casas. Un plan municipal de septiembre de 2020 recoge 623,40 hectáreas de superficie parroquial y 131 habitantes, sin precisar el año de referencia de esa población. No se puede deducir una tasa de crecimiento o una evolución continua de estos datos, pues difieren las fechas y los procedimientos de recuento.",
+    "body_gl": "Madoz contabilizaba cara a 1847 108 veciños, 504 almas e 112 casas. Un plan municipal de setembro de 2020 recolle 623,40 hectáreas de superficie parroquial e 131 habitantes, sen precisar o ano de referencia desa poboación. Non se pode deducir unha taxa de crecemento ou unha evolución continua destes datos, pois difiren as datas e os procedementos de reconto."
   },
   {
     "id": "story-comunicaciones",
@@ -412,9 +431,14 @@
     "source": "Historia y memoria de A Lamosa (05/10/2026), E3, E23, E54, E103",
     "source_status": "documented",
     "related_ids": [
-      "story-arrieria"
+      "story-arrieria",
+      "story-carretera",
+      "story-correo",
+      "story-luz"
     ],
-    "poi_ids": []
+    "poi_ids": [],
+    "body_es": "El paso de los caminos tradicionales a los nuevos servicios permite relacionar la arriería con la transformación del transporte, la carretera y el correo. Las referencias administrativas son puntos de partida: faltan por localizar las paradas del autobús y el recorrido del cartero. La memoria vecinal puede explicar cómo se viajaba a la feria, al médico y a hacer gestiones.",
+    "body_gl": "O paso dos camiños tradicionais aos novos servizos permite relacionar a arrieiría coa transformación do transporte, a estrada e o correo. As referencias administrativas son puntos de partida: faltan por localizar as paradas do autobús e o percorrido do carteiro. A memoria veciñal pode explicar como se viaxaba á feira, ao médico e a facer xestións."
   },
   {
     "id": "story-sindicato",
@@ -427,9 +451,13 @@
     "source": "Historia y memoria de A Lamosa (05/10/2026), E98, E100",
     "source_status": "documented",
     "related_ids": [
-      "story-oficios"
+      "story-oficios",
+      "story-negocios2008",
+      "story-seraos"
     ],
-    "poi_ids": []
+    "poi_ids": [],
+    "body_es": "Una relación consultada en la investigación recoge 16 socios para la entidad agrícola. Esta cifra debe contrastarse con actas y listas nominales. Se desconoce la sede, los nombres de los socios y qué iniciativas llegaron a realizarse.",
+    "body_gl": "Unha relación consultada na investigación recolle 16 socios para a entidade agrícola. Esta cifra debe contrastarse con actas e listas nominais. Descoñécese a sede, os nomes dos socios e que iniciativas chegaron a realizarse."
   },
   {
     "id": "story-cine",
@@ -462,7 +490,12 @@
     "body_gl": "Un estudo de programas festivos relaciona 1951 co primeiro alumeado público. En 1953 consta un proxecto de liña eléctrica a Paraños. En 1958 documéntanse melloras en fontes e lavadoiros; en 1961 estaban en desenvolvemento o teléfono e a ampliación de augas.",
     "poi_ids": [],
     "source": "Historia y memoria de A Lamosa (05/10/2026), E26, E53, L",
-    "source_status": "documented"
+    "source_status": "documented",
+    "related_ids": [
+      "story-agua",
+      "story-reloj",
+      "story-comunicaciones"
+    ]
   },
   {
     "id": "story-carretera",
@@ -476,7 +509,12 @@
     "body_gl": "Madoz describe un tramo difícil da estrada proxectada entre Melón e Lamosa. En 1972 publícase a relación de predios afectados pola ampliación da N-120 e consta a concesión do autobús A Cañiza–Lamosa. En 1980 documéntase o servizo postal. Os anuncios non proban a data efectiva de posta en servizo.",
     "poi_ids": [],
     "source": "Historia y memoria de A Lamosa (05/10/2026), E126, E23, E54, E103",
-    "source_status": "documented"
+    "source_status": "documented",
+    "related_ids": [
+      "story-comunicaciones",
+      "story-correo",
+      "story-arrieria"
+    ]
   },
   {
     "id": "story-lagar",
@@ -572,5 +610,64 @@
       "story-oficios"
     ],
     "source_status": "documented"
+  },
+  {
+    "id": "story-canto",
+    "category": "costumbres",
+    "year": "1884–1924",
+    "title_es": "Cantar dos arrieiros da Lamosa",
+    "title_gl": "Cantar dos arrieiros da Lamosa",
+    "summary_es": "Una pieza musical recogida por Casto Sampedro y Folgar.",
+    "summary_gl": "Unha peza musical recollida por Casto Sampedro e Folgar.",
+    "body_es": "La guía didáctica de Nova Galega de Danza atribuye el cantar a esta parroquia y lo describe como canto libre de una voz sin acompañamiento. Casto Sampedro lo recogió dentro de sus trabajos de recopilación de 1884 a 1924. La guía lo incluyó en el espectáculo Tradicción. Falta consultar la partitura original y conocer quién lo cantó, cuándo se recogió exactamente y si sigue presente en la memoria local.",
+    "body_gl": "A guía didáctica de Nova Galega de Danza atribúe o cantar a esta parroquia e descríbeo como canto libre dunha voz sen acompañamento. Casto Sampedro recolleuno dentro dos seus traballos de recompilación de 1884 a 1924. A guía incluíuno no espectáculo Tradicción. Falta consultar a partitura orixinal e coñecer quen o cantou, cando se recolleu exactamente e se segue presente na memoria local.",
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E27",
+    "source_status": "documented",
+    "poi_ids": [],
+    "related_ids": [
+      "story-arrieria",
+      "story-seraos"
+    ]
+  },
+  {
+    "id": "story-festas",
+    "category": "costumbres",
+    "year": "1957–2021",
+    "title_es": "Fiestas de A Lamosa y Corzós",
+    "title_gl": "Festas da Lamosa e Corzós",
+    "summary_es": "San Bartolomeu, Cristo da Saúde y San Miguel de Corzós.",
+    "summary_gl": "San Bartolomeu, Cristo da Saúde e San Miguel de Corzós.",
+    "body_es": "El Libro da Lamosa sitúa la recuperación de la fiesta de San Miguel el 29 de septiembre de 1957, tras la reapertura de la ermita de Corzós. En 2021 el Santuario da Franqueira anunció San Bartolomeu el 24 de agosto y la misa y procesión del Cristo da Saúde el 8 de agosto. Son fechas históricas de convocatorias concretas, no un calendario de fiestas actual.",
+    "body_gl": "O Libro da Lamosa sitúa a recuperación da festa de San Miguel o 29 de setembro de 1957, tras a reapertura da ermida de Corzós. En 2021 o Santuario da Franqueira anunciou San Bartolomeu o 24 de agosto e a misa e procesión do Cristo da Saúde o 8 de agosto. Son datas históricas de convocatorias concretas, non un calendario de festas actual.",
+    "source": "Historia y memoria de A Lamosa (05/10/2026), L, E56",
+    "source_status": "documented",
+    "poi_ids": [
+      "POI-001",
+      "POI-008"
+    ],
+    "related_ids": [
+      "story-sanxoan",
+      "story-romeria",
+      "story-parroquia"
+    ]
+  },
+  {
+    "id": "story-toponimia",
+    "category": "casas",
+    "year": "2022",
+    "title_es": "Los nombres del territorio",
+    "title_gl": "Os nomes do territorio",
+    "summary_es": "La memoria de las fuentes, fincas, caminos y molinos.",
+    "summary_gl": "A memoria das fontes, leiras, camiños e muíños.",
+    "body_es": "Una noticia de Galicia Nomeada de 2022 indicaba que todavía no había microtopónimos de A Lamosa recogidos en aquella plataforma, aunque sí nombres oficiales de los núcleos. No significa que los vecinos carezcan de esos nombres. Registrar denominaciones y variantes con las personas que las usan ayuda a preservar el patrimonio lingüístico. El estado actual de la plataforma requiere una nueva consulta.",
+    "body_gl": "Unha noticia de Galicia Nomeada de 2022 indicaba que aínda non había microtopónimos da Lamosa recollidos naquela plataforma, aínda que si nomes oficiais dos núcleos. Non significa que a veciñanza careza deses nomes. Rexistrar denominacións e variantes coas persoas que as usan axuda a preservar o patrimonio lingüístico. O estado actual da plataforma require unha nova consulta.",
+    "source": "Historia y memoria de A Lamosa (05/10/2026), E84",
+    "source_status": "documented",
+    "poi_ids": [],
+    "related_ids": [
+      "story-casas",
+      "story-agua",
+      "story-arrieria"
+    ]
   }
 ]
