@@ -221,13 +221,15 @@ export async function openPoi(id){
   const photos=[];if(localCover)photos.push({url:localCover.data,credit:'Foto local · portada'});if(x.image_url)photos.push({url:x.image_url,credit:x.image_credit||''});if(Array.isArray(x.images))photos.push(...x.images);
   const hero=photos[0]?'<figure class="hero-photo"><img loading="eager" decoding="async" src="'+esc(photos[0].url)+'" alt="'+esc(x.name)+'"><figcaption>'+esc(photos[0].credit||'')+'</figcaption></figure>':'<div class="poi-cover '+typeClass(x.type)+'"><span>'+icon(x.type)+'</span></div>';
   const gallery=photos.length>1?'<div class="gallery-strip">'+photos.slice(1).map((p,i)=>'<button class="gallery-thumb" data-gallery="'+(i+1)+'"><img loading="lazy" decoding="async" src="'+esc(p.url)+'" alt=""></button>').join('')+'</div>':'';
-  const directions=x.coordinates?'<a class="primary-btn action-card" id="poiDirections" href="'+directionsUrl(x.coordinates,x.name)+'" target="_blank" rel="noopener"><span>➜</span><small>'+t('directions')+'</small></a>':'';
+  const directions=x.coordinates&&x.type!=='Arqueología'&&!/no entrar|no recomendar visita|no se propone acceso/i.test(x.access||'')?'<a class="primary-btn action-card" id="poiDirections" href="'+directionsUrl(x.coordinates,x.name)+'" target="_blank" rel="noopener"><span>➜</span><small>'+t('directions')+'</small></a>':'';
   const research=S.mode==='research'&&!x.coordinates?'<button class="soft-btn action-card" id="poiFieldBtn"><span>⌖</span><small>Localizar</small></button>':'';
+  const related=(x.related_poi_ids||[]).map(id=>S.pois.find(p=>p.id===id)).filter(Boolean);
+  const relatedHtml=related.length?'<details class="sheet-more" open><summary>Qué ver en este conjunto ('+related.length+')</summary><div class="detail-grid poi-related-list">'+related.map(p=>'<button class="soft-btn" data-related-poi="'+esc(p.id)+'">'+esc(p.name)+' ›</button>').join('')+'</div></details>':'';
   const html='<div class="sheet-title poi-title"><div class="category-orb '+typeClass(x.type)+'">'+icon(x.type)+'</div><div><span class="eyebrow">'+esc(shortCat(x.type))+'</span><h2>'+esc(x.name)+'</h2><div class="poi-meta">'+(d?'<span>'+d+'</span>':'')+(x.area?'<span>'+esc(x.area)+'</span>':'')+'</div></div></div>'+hero+gallery+
     '<section class="poi-intro"><span class="poi-intro-label">En pocas palabras</span><p class="poi-summary">'+esc(x.description||'')+'</p></section>'+
     '<div class="sheet-actions action-grid">'+directions+'<button class="soft-btn action-card" id="poiListenBtn"><span>▶</span><small>'+t('listen')+'</small></button><button class="soft-btn action-card" id="poiFavBtn"><span>'+(fav?'★':'☆')+'</span><small>'+t('favorites')+'</small></button><button class="soft-btn action-card" id="poiShareBtn"><span>↗</span><small>'+t('share')+'</small></button>'+research+'</div>'+
     '<details class="sheet-more"><summary>'+t('info')+'</summary><div class="detail-grid"><b>Tipo</b><span>'+esc(x.subtype||x.type||'')+'</span><b>Acceso</b><span>'+esc(x.access||'Sin comprobar')+'</span><b>Estado</b><span>'+visitorStatus(x)+'</span>'+(S.mode==='research'?'<b>Por comprobar</b><span>'+esc(x.verify||'')+'</span>':'')+'</div></details>'+
-    '<details class="sheet-more"><summary>Mis fotografías</summary><div class="poi-photo-tools"><p class="section-note">Fotos guardadas solo en este dispositivo.</p><div class="photo-source-actions"><label class="soft-btn file-btn">▧ Elegir de la galería<input id="poiPhotoAdd" type="file" accept="image/*" multiple hidden></label><label class="soft-btn file-btn">◉ Hacer foto<input id="poiPhotoCamera" type="file" accept="image/*" capture="environment" hidden></label></div><div id="poiLocalPhotos" class="local-photo-grid"></div></div></details>'+
+    relatedHtml+'<details class="sheet-more"><summary>Mis fotografías</summary><div class="poi-photo-tools"><p class="section-note">Fotos guardadas solo en este dispositivo.</p><div class="photo-source-actions"><label class="soft-btn file-btn">▧ Elegir de la galería<input id="poiPhotoAdd" type="file" accept="image/*" multiple hidden></label><label class="soft-btn file-btn">◉ Hacer foto<input id="poiPhotoCamera" type="file" accept="image/*" capture="environment" hidden></label></div><div id="poiLocalPhotos" class="local-photo-grid"></div></div></details>'+
     '<details class="sheet-more"><summary>'+t('sources')+'</summary><div class="source-box">'+sourceHtml(x)+'</div></details>';
   openSheet('#poiSheet',html,'half');
   $$('[data-gallery]').forEach(b=>b.onclick=()=>{
@@ -235,6 +237,7 @@ export async function openPoi(id){
     const img=$('#poiSheet .hero-photo img'),cap=$('#poiSheet .hero-photo figcaption');
     if(img){img.src=p.url;img.alt=x.name;}if(cap)cap.textContent=p.credit||'';
   });
+  $$('[data-related-poi]').forEach(b=>b.onclick=()=>openPoi(b.dataset.relatedPoi));
   bindPoiLocalPhotos(id);
   $('#poiListenBtn').dataset.poiId=id;
   $('#poiListenBtn').onclick=()=>{
@@ -274,6 +277,7 @@ function updateAudioButton(detail){
 function visitorStatus(x){
   if(S.mode==='research')return esc(x.status||'');
   if(!x.coordinates)return t('pending');
+  if(/pendiente|catálogo/i.test(x.status||''))return 'Localización documentada · acceso por comprobar';
   if(/privad/i.test(x.access||''))return 'Acceso con condiciones';
   return 'Ubicación verificada';
 }
