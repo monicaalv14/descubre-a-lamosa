@@ -191,7 +191,7 @@
     "coordinates": null
   },
   {
-    "id": "POI-86",
+    "id": "POI-086",
     "name": "Cruceiro de Rúa Nova",
     "type": "Patrimonio",
     "subtype": "Cruceiro",
@@ -207,7 +207,7 @@
     "verify": "Confirmar nombre, ubicación exacta, estado, titularidad y fotografías actuales."
   },
   {
-    "id": "POI-87",
+    "id": "POI-087",
     "name": "Fonte da Capela de San Miguel",
     "type": "Patrimonio",
     "subtype": "Fuente",
@@ -223,7 +223,7 @@
     "verify": "Confirmar nombre, ubicación exacta, estado, titularidad y fotografías actuales."
   },
   {
-    "id": "POI-88",
+    "id": "POI-088",
     "name": "Coto da Cruz",
     "type": "Patrimonio",
     "subtype": "Cruz / mirador",
@@ -239,7 +239,7 @@
     "verify": "Confirmar nombre, ubicación exacta, estado, titularidad y fotografías actuales."
   },
   {
-    "id": "POI-89",
+    "id": "POI-089",
     "name": "Muíño da Ponte Folón",
     "type": "Patrimonio",
     "subtype": "Molino",
@@ -253,7 +253,7 @@
     "verify": "Confirmar nombre, ubicación exacta, estado, titularidad y fotografías actuales."
   },
   {
-    "id": "POI-90",
+    "id": "POI-090",
     "name": "Muíño da Parauta (identificación provisional)",
     "type": "Patrimonio",
     "subtype": "Molino",
@@ -267,7 +267,7 @@
     "verify": "Confirmar nombre, ubicación exacta, estado, titularidad y fotografías actuales."
   },
   {
-    "id": "POI-91",
+    "id": "POI-091",
     "name": "Estatua de la Virgen del Libramiento (identificación vecinal)",
     "type": "Patrimonio",
     "subtype": "Escultura",
@@ -281,7 +281,7 @@
     "verify": "Confirmar nombre, ubicación exacta, estado, titularidad y fotografías actuales."
   },
   {
-    "id": "POI-92",
+    "id": "POI-092",
     "name": "Forxa dos Ferreiros",
     "type": "Patrimonio",
     "subtype": "Forja",
@@ -295,7 +295,7 @@
     "verify": "Confirmar nombre, ubicación exacta, estado, titularidad y fotografías actuales."
   },
   {
-    "id": "POI-93",
+    "id": "POI-093",
     "name": "O Forno do Regueiro",
     "type": "Patrimonio",
     "subtype": "Panadería histórica",
@@ -309,7 +309,7 @@
     "verify": "Confirmar nombre, ubicación exacta, estado, titularidad y fotografías actuales."
   },
   {
-    "id": "POI-94",
+    "id": "POI-094",
     "name": "Poza de rega de Corzós",
     "type": "Patrimonio",
     "subtype": "Riego",
