@@ -8,17 +8,40 @@
     "status": "Ubicación web verificada",
     "access": "Revisar acceso/horarios",
     "priority": "Alta",
-    "description": "Antigua ermita documentada desde 1644; iglesia parroquial desarrollada en fases sucesivas.",
+    "description": "El templo tiene su origen en una ermita de San Bartolomeu cuyo culto fue autorizado en 1644. A Lamosa se independizó de Santiago de Covelo tras un largo proceso que culminó en 1783–1784. El edificio de granito reúne la nave, las capillas laterales del siglo XIX, la torre del reloj y el atrio. En el conjunto pueden observarse el panel del Libramiento de 1952, el púlpito de 1867, el peto de ánimas y el palco. Las piezas interiores requieren acceso autorizado.",
     "verify": "Comprobar sobre el terreno estado actual, acceso y precisión antes de publicación definitiva.",
     "experience": "Patrimonio religioso; Historia de A Lamosa",
-    "source": "Dossier pp. 7–10",
+    "source": "Diócesis de Tui-Vigo (2013); Patrimonio Galego; PBA 2025-12; dossier",
     "coordinates": [
       -8.35591345723,
       42.2095479765
     ],
     "web_source": "https://patrimoniogalego.net/index.php/102526/2019/05/igrexa-parroquial-de-san-bartolomeu-da-lamosa/",
     "web_source_label": "Patrimonio Galego",
-    "audio_es": "audio/es/poi-001.wav"
+    "audio_es": "audio/es/poi-001.wav",
+    "related_poi_ids": [
+      "POI-002",
+      "POI-003",
+      "POI-004",
+      "POI-006",
+      "POI-007",
+      "POI-053",
+      "POI-054",
+      "POI-055",
+      "POI-056",
+      "POI-064",
+      "POI-065",
+      "POI-066",
+      "POI-067",
+      "POI-068",
+      "POI-091"
+    ],
+    "official_id": "Covelo_65952",
+    "official_utm": [
+      553166,
+      4673243
+    ],
+    "catalogue_url": "https://territorioeurbanismo.xunta.gal/sites/default/files/plan-basico-autonomico/Act%20202512/Gal/09_AnexoIX-II_PBA_Act202512_gal.pdf#page=778"
   },
   {
     "id": "POI-002",
@@ -137,17 +160,31 @@
     "status": "Ubicación web verificada",
     "access": "Comprobar acceso interior",
     "priority": "Alta",
-    "description": "Fundación inscrita en 1697; reconstrucción casi total en 1957 y reformas posteriores.",
+    "description": "Pequeña capilla de granito de nave única. Su inscripción fundacional se remonta a 1697; el edificio fue reconstruido en gran parte en 1957. La recuperación de la fiesta de San Miguel ese año forma parte de la memoria local. El conjunto de Corzós incluye un cruceiro, un peto de ánimas y fuentes. La entrada al templo depende de su apertura y autorización.",
     "verify": "Comprobar sobre el terreno estado actual, acceso y precisión antes de publicación definitiva.",
     "experience": "Corzós; Patrimonio religioso",
-    "source": "Dossier pp. 9–10",
+    "source": "Diócesis de Tui-Vigo (2013); Patrimonio Galego; PBA 2025-12; dossier",
     "coordinates": [
       -8.34922524834,
       42.203437568
     ],
     "web_source": "https://patrimoniogalego.net/index.php/102569/2019/05/capela-de-san-miguel-de-corzos/",
     "web_source_label": "Patrimonio Galego",
-    "audio_es": "audio/es/poi-008.wav"
+    "audio_es": "audio/es/poi-008.wav",
+    "related_poi_ids": [
+      "POI-009",
+      "POI-010",
+      "POI-031",
+      "POI-086",
+      "POI-087",
+      "POI-094"
+    ],
+    "official_id": "Covelo_65945",
+    "official_utm": [
+      553724,
+      4672569
+    ],
+    "catalogue_url": "https://territorioeurbanismo.xunta.gal/sites/default/files/plan-basico-autonomico/Act%20202512/Gal/09_AnexoIX-II_PBA_Act202512_gal.pdf#page=778"
   },
   {
     "id": "POI-009",
